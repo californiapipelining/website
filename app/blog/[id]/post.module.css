@@ -1,0 +1,41 @@
+.postPage {
+  padding: 4rem 2rem;
+}
+
+.postContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.postTitle {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: #333;
+  line-height: 1.2;
+}
+
+.postContent {
+  font-size: 1.2rem;
+  color: #555;
+  line-height: 1.8;
+}
+
+.postContent img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.backLink {
+  display: inline-block;
+  margin-top: 3rem;
+  font-size: 1.1rem;
+  color: #0070f3;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.backLink:hover {
+  color: #005bb5;
+}

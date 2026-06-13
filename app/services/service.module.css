@@ -1,0 +1,45 @@
+.servicePage {
+  padding: 4rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #0D254C;
+  margin-bottom: 2rem;
+  border-bottom: 3px solid var(--accent-color);
+  padding-bottom: 1rem;
+}
+
+.content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.content p {
+  margin-bottom: 1.5rem;
+}
+
+.content ul {
+  list-style-position: inside;
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.content li {
+  margin-bottom: 0.75rem;
+}
+
+.backLink {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--accent-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}

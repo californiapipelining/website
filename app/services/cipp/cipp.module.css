@@ -1,0 +1,85 @@
+.article {
+  color: #fff;
+}
+
+.header {
+  position: relative;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  background-color: #0b0c10; /* Very Dark Blue/Black */
+}
+
+.title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #c5a880; /* Dull Gold */
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.subtitle {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  color: #66fcf1; /* Bright Cyan/Aqua */
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  color: #66fcf1; /* Bright Cyan/Aqua */
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #45a29e; /* Muted Teal */
+}
+
+.list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.list li {
+  background-color: #1f2833; /* Dark Slate Blue */
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  border-left: 5px solid #c5a880; /* Dull Gold */
+}
+
+.list li strong {
+  color: #c5a880; /* Dull Gold */
+}
+
+.backLinkContainer {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+.backLink {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #66fcf1; /* Bright Cyan/Aqua */
+  color: #0b0c10; /* Very Dark Blue/Black */
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.backLink:hover {
+  background-color: #c5a880; /* Dull Gold */
+}
+
+.articleImage {
+  width: 100%;
+  height: auto;
+  margin-top: 2rem;
+  border-radius: 5px;
+}

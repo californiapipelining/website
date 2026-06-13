@@ -1,0 +1,40 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background-color: #0b0c10; /* Dark blue/black */
+  transition: top 0.3s;
+  z-index: 1000;
+}
+
+.visible {
+  top: 0;
+}
+
+.hidden {
+  top: -100px; /* Adjust as needed to hide the nav completely */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: white;
+  margin-right: 1.5rem;
+}
+
+.brandName {
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+.phoneNumber {
+  color: white;
+  font-size: 1.25rem;
+}
