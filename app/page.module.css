@@ -1,59 +1,19 @@
 .main {
-  min-height: 100vh;
-}
-
-.hero {
-  position: relative;
-  height: 60vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: white;
-  background: #0d254c; /* Fallback for no image */
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-
-.heroContent {
-  position: relative;
-  z-index: 2;
-  padding: 2rem;
-  max-width: 800px;
-}
-
-.heroTitle {
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-.heroSubtitle {
-  font-size: 1.5rem;
-  font-weight: 400;
-  margin-bottom: 2rem;
+  background-color: var(--background-color);
+  color: var(--text-color);
 }
 
 .servicesSection {
   padding: 4rem 2rem;
-  background-color: #f8f9fa;
-  text-align: center;
+  background-color: var(--background-color-light);
 }
 
 .servicesTitle {
+  text-align: center;
   font-size: 2.5rem;
   font-weight: 700;
-  color: #0D254C;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
+  color: var(--primary-color);
 }
 
 .servicesGrid {

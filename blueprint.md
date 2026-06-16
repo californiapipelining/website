@@ -69,12 +69,17 @@ This project is a Next.js website for a pipelining company. The website will be 
 - [X] Create an FAQ section with JSON-LD for SEO.
 - [X] Create individual pages for each service.
 
-### Phase 3: Blog Integration (In Progress)
+### Phase 3: Blog Integration & Linting (Completed)
 - [X] Create a Supabase component to fetch and display blog posts.
 - [X] Add a new page to display the blog posts.
 - [X] Create individual blog post pages.
+- [X] Fix all linting errors.
 
 ### Phase 4: Styling & SEO
 - [ ] Create a `globals.css` file to define the website's overall style.
 - [ ] Style each component to be visually appealing and responsive.
 - [ ] Ensure all code adheres to Google's SEO best practices.
+
+### Phase 5: Deployment
+- [ ] Build the project for production.
+- [ ] Deploy the website to Vercel.

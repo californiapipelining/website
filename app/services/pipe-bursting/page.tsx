@@ -7,7 +7,7 @@ export default function PipeBurstingPage() {
       <h1 className={styles.title}>Pipe Bursting</h1>
       <div className={styles.content}>
         <p>
-          Pipe bursting is a trenchless method of replacing buried pipelines (such as sewer, water, or natural gas pipes) without the need for a traditional construction trench. The process involves pulling a new pipe through the old one, which simultaneously fractures or "bursts" the old pipe outward.
+          Pipe bursting is a trenchless method of replacing buried pipelines (such as sewer, water, or natural gas pipes) without the need for a traditional construction trench. The process involves pulling a new pipe through the old one, which simultaneously fractures or &quot;bursts&quot; the old pipe outward.
         </p>
         <p>
           This method is ideal for situations where the existing pipe is too damaged to be lined or when a larger diameter pipe is needed.

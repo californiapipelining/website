@@ -1,49 +1,68 @@
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: #fff;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+.nav {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
+  width: 100%;
+  padding: 1rem 2rem;
   z-index: 1000;
+  transition: top 0.3s ease-in-out, background-color 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.logo a {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #333;
-  text-decoration: none;
+.nav.hidden {
+  top: -120px; /* Fully hide the navbar */
 }
 
-.navLinks {
+.nav.visible {
+  top: 0;
+}
+
+.navContainer {
   display: flex;
-  gap: 2rem;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-.navLinks a {
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.phoneNumber a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
   font-size: 1.1rem;
-  font-weight: 600;
-  color: #555;
-  text-decoration: none;
-  transition: color 0.2s ease-in-out;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.navLinks a:hover {
-  color: #0070f3;
+.phoneNumber a:hover {
+  color: white;
+  background-color: var(--primary-color);
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+  transform: translateY(-2px);
 }
 
-.contactInfo a {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #0070f3;
-  text-decoration: none;
-  transition: color 0.2s ease-in-out;
-}
-
-.contactInfo a:hover {
-  color: #005bb5;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .nav {
+    padding: 0.8rem 1rem;
+  }
+  .brand img {
+    width: 180px;
+    height: auto;
+  }
+  .phoneNumber a {
+    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+  }
 }

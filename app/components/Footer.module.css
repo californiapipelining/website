@@ -1,11 +1,8 @@
 .footer {
-  background-color: #0D254C; /* Deep Navy Blue */
+  background-color: var(--primary-color);
   color: #FFFFFF;
   padding: 2rem 2rem;
   text-align: center;
-  position: relative;
-  bottom: 0;
-  width: 100%;
 }
 
 .footerContent {

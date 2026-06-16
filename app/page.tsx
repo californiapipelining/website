@@ -1,17 +1,12 @@
-import Link from 'next/link';
 import styles from './page.module.css';
 import ServiceCard from './components/ServiceCard';
 import Faq from './components/Faq';
+import Hero from './components/Hero/Hero';
 
 export default function Home() {
   return (
     <main className={styles.main}>
-      <section className={styles.hero} style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519810755548-396410da4c35?q=80&w=2070&auto=format&fit=crop')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>Trenchless Pipe Repair Experts</h1>
-          <p className={styles.heroSubtitle}>Innovative, non-invasive solutions for your pipeline problems.</p>
-        </div>
-      </section>
+      <Hero />
 
       <section id="services" className={styles.servicesSection}>
         <h2 className={styles.servicesTitle}>Our Services</h2>
