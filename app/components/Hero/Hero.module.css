@@ -1,6 +1,7 @@
 .hero {
   position: relative;
-  height: 90vh;
+  padding-top: 80px; /* Offset for the fixed navbar */
+  height: calc(90vh + 80px); /* Adjust height to account for padding */
   width: 100%;
   display: flex;
   align-items: center;
@@ -67,7 +68,8 @@
 /* Responsive */
 @media (max-width: 768px) {
   .hero {
-    height: 80vh;
+    padding-top: 60px; /* Adjust padding for smaller navbar */
+    height: calc(80vh + 60px); /* Adjust height for smaller navbar */
   }
   .heroTitle {
     font-size: 3rem;

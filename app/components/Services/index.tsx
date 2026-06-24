@@ -1,25 +1,74 @@
 'use client';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import { Navigation, Pagination } from 'swiper/modules';
+import { FaBolt, FaCogs, FaHardHat, FaHome, FaMountain, FaScrewdriver, FaWater } from 'react-icons/fa';
+
 import styles from './Services.module.css';
 import ServiceCard from './ServiceCard';
 
 const services = [
   {
     title: 'Cured-In-Place Pipelining (CIPP)',
-    description: 'Our flagship service, CIPP is a trenchless technology that creates a new, structural pipe inside the existing one. It is a seamless, jointless, and corrosion-resistant solution that is engineered to last for over 50 years. CIPP is a non-invasive process that eliminates the need for destructive excavation, preserving your landscape and saving you time and money.',
-    imageUrl: '/icons/pipe-icon.svg',
+    description: 'Our flagship service, CIPP is a trenchless technology that creates a new, structural pipe inside the existing one.',
+    icon: <FaHardHat />,
     link: '/services/cipp',
   },
   {
     title: 'Pipe Bursting',
-    description: 'When a pipe is too damaged for lining, pipe bursting is the ideal trenchless solution. This method involves pulling a new pipe through the old one, simultaneously fracturing the old pipe and laying the new one. It is a highly effective way to replace severely damaged pipes without the need for a full excavation.',
-    imageUrl: '/icons/pipe-bursting-icon.svg',
+    description: 'When a pipe is too damaged for lining, pipe bursting is the ideal trenchless solution to replace severely damaged pipes.',
+    icon: <FaMountain />,
     link: '/services/pipe-bursting',
   },
   {
     title: 'Robotic Cutting',
-    description: 'For precision and accuracy, our robotic cutting service is unmatched. We use advanced robotic cutters to remove any obstructions from your pipes, such as roots, debris, or collapsed liners. This technology allows us to make precise cuts and repairs in hard-to-reach areas, ensuring optimal flow and function.',
-    imageUrl: '/icons/robotic-cutting-icon.svg',
+    description: 'For precision and accuracy, our robotic cutting service uses advanced cutters to remove any obstructions from your pipes.',
+    icon: <FaCogs />,
     link: '/services/robotic-cutting',
+  },
+  {
+    title: 'Residential Pipelining',
+    description: 'We offer a range of residential pipelining services to restore your home’s plumbing to optimal condition.',
+    icon: <FaHome />,
+    link: '/services/residential-pipelining',
+  },
+  {
+    title: 'Commercial Pipelining',
+    description: 'Our commercial pipelining services are designed to minimize disruption to your business operations.',
+    icon: <FaBolt />,
+    link: '/services/commercial-pipelining',
+  },
+  {
+    title: 'Emergency Pipe Services',
+    description: 'We offer 24/7 emergency pipe services to address your urgent needs and prevent further damage to your property.',
+    icon: <FaScrewdriver />,
+    link: '/services/emergency-pipe-services',
+  },
+  {
+    title: 'Hydro Jetting',
+    description: 'Our hydro jetting service uses high-pressure water to clear your pipes of any blockages, ensuring optimal flow.',
+    icon: <FaWater />,
+    link: '/services/hydro-jetting',
+  },
+  {
+    title: 'Trenchless Technology',
+    description: 'We specialize in trenchless technology, a non-invasive method of repairing and replacing pipes without excavation.',
+    icon: <FaHardHat />,
+    link: '/services/trenchless-technology',
+  },
+  {
+    title: 'CIPP Pipelining',
+    description: 'Our CIPP pipelining service is a cost-effective and long-lasting solution for repairing damaged pipes.',
+    icon: <FaHardHat />,
+    link: '/services/cipp-pipelining',
+  },
+  {
+    title: 'Pipeline & Pipe Bursting',
+    description: 'We offer a comprehensive range of pipeline and pipe bursting services to meet your specific needs.',
+    icon: <FaMountain />,
+    link: '/services/pipeline-pipe-bursting',
   },
 ];
 
@@ -27,11 +76,34 @@ const Services = () => {
   return (
     <section className={styles.servicesSection}>
       <h2 className={styles.sectionTitle}>Our Trenchless Solutions</h2>
-      <div className={styles.servicesGrid}>
+      <Swiper
+        modules={[Navigation, Pagination]}
+        spaceBetween={50}
+        slidesPerView={3}
+        navigation
+        pagination={{ clickable: true }}
+        breakpoints={{
+          320: {
+            slidesPerView: 1,
+            spaceBetween: 20,
+          },
+          768: {
+            slidesPerView: 2,
+            spaceBetween: 40,
+          },
+          1024: {
+            slidesPerView: 3,
+            spaceBetween: 50,
+          },
+        }}
+        className={styles.servicesGrid}
+      >
         {services.map((service, index) => (
-          <ServiceCard key={index} {...service} />
+          <SwiperSlide key={index}>
+            <ServiceCard {...service} />
+          </SwiperSlide>
         ))}
-      </div>
+      </Swiper>
     </section>
   );
 };

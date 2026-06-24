@@ -1,52 +1,27 @@
 .servicesSection {
-  padding: 6rem 2rem;
-  background-color: var(--background-light-gray);
-  position: relative;
-  overflow: hidden;
-}
-
-.servicesSection::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23001f3f" fill-opacity="0.04"><path d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/></g></g></svg>');
-  z-index: 1;
+  padding: 5rem 0;
+  background: var(--background-gradient-1);
 }
 
 .sectionTitle {
-  text-align: center;
-  margin-bottom: 4rem;
-  font-size: 3.5rem;
   font-family: var(--font-poppins);
+  font-size: 2.5rem;
   font-weight: 700;
-  color: var(--primary-deep-ocean-blue);
-  position: relative;
-  z-index: 2;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--text-dark-blue);
 }
 
 .servicesGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 2.5rem;
-  max-width: 1400px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
+  padding: 0 2rem;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .servicesSection {
-    padding: 4rem 1rem;
-  }
-  .sectionTitle {
-    font-size: 2.8rem;
-  }
-  .servicesGrid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
+/* Swiper Customization */
+.servicesGrid :global(.swiper-pagination-bullet) {
+  background-color: var(--secondary-sunset-orange) !important;
+}
+
+.servicesGrid :global(.swiper-button-next),
+.servicesGrid :global(.swiper-button-prev) {
+  color: var(--secondary-sunset-orange) !important;
 }
