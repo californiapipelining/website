@@ -3,7 +3,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css/autoplay';
+import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import { FaBolt, FaCogs, FaHardHat, FaHome, FaMountain, FaScrewdriver, FaWater } from 'react-icons/fa';
 
 import styles from './Services.module.css';
@@ -77,11 +78,17 @@ const Services = () => {
     <section className={styles.servicesSection}>
       <h2 className={styles.sectionTitle}>Our Trenchless Solutions</h2>
       <Swiper
-        modules={[Navigation, Pagination]}
+        modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={50}
         slidesPerView={3}
         navigation
         pagination={{ clickable: true }}
+        loop={true}
+        autoplay={{
+          delay: 5000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
         breakpoints={{
           320: {
             slidesPerView: 1,
