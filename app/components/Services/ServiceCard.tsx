@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from "next/legacy/image";
 import Link from 'next/link';
 import styles from './ServiceCard.module.css';
 
@@ -17,7 +17,8 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, imageUrl,
           <Image
             src={imageUrl}
             alt={title}
-            fill
+            width={64}
+            height={64}
             className={styles.image}
           />
         </div>

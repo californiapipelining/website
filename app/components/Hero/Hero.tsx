@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image'; // Import the Image component
+import Image from "next/legacy/image"; // Import the Image component
 import { gsap } from 'gsap';
 import styles from './Hero.module.css';
 

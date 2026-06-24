@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import styles from './Faq.module.css';
-import Image from 'next/image';
+import Image from "next/legacy/image";
 
 const faqs = [
   {
