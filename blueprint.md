@@ -80,6 +80,10 @@ This project is a Next.js website for a pipelining company. The website will be 
 - [ ] Style each component to be visually appealing and responsive.
 - [ ] Ensure all code adheres to Google's SEO best practices.
 
-### Phase 5: Deployment
+### Phase 5: Hero Component Update
+- [X] Removed the overlay from the hero image.
+- [X] Removed the animation from the hero image.
+
+### Phase 6: Deployment
 - [ ] Build the project for production.
 - [ ] Deploy the website to Vercel.
