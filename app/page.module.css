@@ -1,25 +1,18 @@
-.main {
-  background-color: var(--background-color);
-  color: var(--text-color);
-}
-
 .servicesSection {
-  padding: 4rem 2rem;
-  background-color: var(--background-color-light);
+  padding: 4rem 0;
+  background-color: var(--background-light-gray);
 }
 
 .servicesTitle {
   text-align: center;
-  font-size: 2.5rem;
+  font-size: 3rem;
   font-weight: 700;
-  margin-bottom: 3rem;
-  color: var(--primary-color);
+  margin-bottom: 4rem;
+  color: var(--primary-deep-ocean-blue);
 }
 
 .servicesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2.5rem;
 }

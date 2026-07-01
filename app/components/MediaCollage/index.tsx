@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Keyboard } from 'swiper/modules';
 import 'swiper/css';
@@ -83,7 +84,7 @@ const MediaCollage = () => {
           ))}
           {images.map((image, index) => (
             <SwiperSlide key={`image-${index}`}>
-              <img src={image} alt={`Work example ${index + 1}`} className={styles.carouselMedia} />
+              <Image src={image} alt={`Work example ${index + 1}`} width={500} height={500} className={styles.carouselMedia} />
             </SwiperSlide>
           ))}
         </Swiper>
@@ -94,7 +95,7 @@ const MediaCollage = () => {
               {item.endsWith('.mp4') ? (
                 <video autoPlay muted loop src={item} className={styles.collageMedia} />
               ) : (
-                <img src={item} alt={`Work example ${index + 1}`} className={styles.collageMedia} />
+                <Image src={item} alt={`Work example ${index + 1}`} width={500} height={500} className={styles.collageMedia} />
               )}
             </div>
           ))}

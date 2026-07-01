@@ -1,86 +1,46 @@
-.ctaSection {
-  padding: 6rem 2rem;
-  background-color: var(--background-light-gray);
+.callToAction {
+  background: linear-gradient(135deg, var(--primary-deep-ocean-blue), var(--secondary-sunset-orange));
+  color: var(--text-off-white);
+  padding: 5rem 2rem;
   text-align: center;
-  position: relative;
-  overflow: hidden;
 }
 
-.ctaContent {
+.container {
   max-width: 800px;
   margin: 0 auto;
-  position: relative;
-  z-index: 2;
 }
 
-.ctaTitle {
-  font-family: var(--font-poppins);
-  font-size: 3rem;
+.title {
+  font-family: var(--font-primary);
+  font-size: 2.8rem;
   font-weight: 700;
-  color: var(--primary-deep-ocean-blue);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
-.ctaText {
-  font-family: var(--font-lora);
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: var(--text-dark-gray);
+.subtitle {
+  font-family: var(--font-secondary);
+  font-size: 1.3rem;
   margin-bottom: 2.5rem;
+  opacity: 0.9;
 }
 
 .ctaButton {
-  padding: 1.2rem 3rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  font-family: var(--font-poppins);
-  color: var(--text-off-white);
-  background: var(--secondary-sunset-orange);
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  text-decoration: none;
   display: inline-block;
+  background-color: var(--text-off-white);
+  color: var(--primary-deep-ocean-blue);
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 10px 20px rgba(255, 107, 0, 0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .ctaButton:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 25px rgba(255, 107, 0, 0.3);
-  background: #ff8533;
-}
-
-.decorativeCircle {
-  position: absolute;
-  border-radius: 50%;
   background-color: var(--secondary-sunset-orange);
-  opacity: 0.1;
-  z-index: 1;
-}
-
-.circle1 {
-  width: 300px;
-  height: 300px;
-  top: -100px;
-  left: -100px;
-}
-
-.circle2 {
-  width: 500px;
-  height: 500px;
-  bottom: -200px;
-  right: -150px;
-}
-
-@media (max-width: 768px) {
-  .ctaSection {
-    padding: 4rem 1rem;
-  }
-  .ctaTitle {
-    font-size: 2.5rem;
-  }
-  .ctaText {
-    font-size: 1.1rem;
-  }
+  color: var(--text-off-white);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }

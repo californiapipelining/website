@@ -1,5 +1,5 @@
 .postPage {
-  padding: 4rem 2rem;
+  padding: 4rem 0;
 }
 
 .postContainer {
@@ -10,20 +10,20 @@
 .postTitle {
   font-size: 3rem;
   margin-bottom: 2rem;
-  color: #333;
+  color: var(--primary-deep-ocean-blue);
   line-height: 1.2;
 }
 
 .postContent {
   font-size: 1.2rem;
-  color: #555;
+  color: var(--text-charcoal);
   line-height: 1.8;
 }
 
 .postContent img {
   max-width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--border-radius);
   margin: 2rem 0;
 }
 
@@ -31,11 +31,11 @@
   display: inline-block;
   margin-top: 3rem;
   font-size: 1.1rem;
-  color: #0070f3;
+  color: var(--secondary-sunset-orange);
   text-decoration: none;
-  transition: color 0.2s ease-in-out;
+  transition: color 0.3s ease;
 }
 
 .backLink:hover {
-  color: #005bb5;
+  text-decoration: underline;
 }

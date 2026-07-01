@@ -1,0 +1,43 @@
+.card {
+  background-color: #fff;
+  border-radius: var(--border-radius);
+  padding: 2.5rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--border-light-gray);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+  font-size: 3rem;
+  color: var(--secondary-sunset-orange);
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--primary-deep-ocean-blue);
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-charcoal);
+  margin-bottom: 2rem;
+}
+
+.link {
+  font-weight: 600;
+  color: var(--secondary-sunset-orange);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

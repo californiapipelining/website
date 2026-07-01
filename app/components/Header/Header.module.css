@@ -1,0 +1,38 @@
+.header {
+  background-color: #fff;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-light-gray);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-deep-ocean-blue);
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.navLink {
+  color: var(--text-charcoal);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navLink:hover {
+  color: var(--secondary-sunset-orange);
+}

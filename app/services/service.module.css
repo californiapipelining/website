@@ -1,21 +1,20 @@
 .servicePage {
-  padding: 4rem 2rem;
-  max-width: 900px;
-  margin: 0 auto;
+  padding: 4rem 0;
 }
 
 .title {
   font-size: 3rem;
   font-weight: 700;
-  color: #0D254C;
+  color: var(--primary-deep-ocean-blue);
   margin-bottom: 2rem;
-  border-bottom: 3px solid var(--accent-color);
+  border-bottom: 3px solid var(--secondary-sunset-orange);
   padding-bottom: 1rem;
 }
 
 .content {
   font-size: 1.1rem;
   line-height: 1.8;
+  color: var(--text-charcoal);
 }
 
 .content p {
@@ -35,7 +34,7 @@
 .backLink {
   display: inline-block;
   margin-top: 2rem;
-  color: var(--accent-color);
+  color: var(--secondary-sunset-orange);
   font-weight: 600;
   text-decoration: none;
 }

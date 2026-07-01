@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Hero.module.css';
 
@@ -18,12 +17,13 @@ const Hero = () => {
           priority
         />
       </div>
+      {/* The overlay is now handled by a ::before pseudo-element in the CSS */}
       <div className={styles.heroContent}>
         <h1 className={styles.heroTitle}>Revolutionizing Pipelining</h1>
         <p className={styles.heroSubtitle}>Advanced trenchless solutions for a seamless future. We are California&apos;s premier pipelining specialists.</p>
-        <Link href="/quote" className={styles.ctaButton}>
+        <a href="tel:1234567890" className={styles.ctaButton}>
           Get a Free Estimate
-        </Link>
+        </a>
       </div>
     </section>
   );

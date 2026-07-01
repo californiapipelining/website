@@ -1,44 +1,44 @@
 .blogPage {
-  padding: 4rem 2rem;
+  padding: 4rem 0;
 }
 
 .title {
   text-align: center;
   font-size: 3rem;
-  margin-bottom: 3rem;
-  color: #333;
+  margin-bottom: 4rem;
+  color: var(--primary-deep-ocean-blue);
 }
 
 .postGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2.5rem;
 }
 
 .postCard {
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  background-color: #fff;
+  border: 1px solid var(--border-light-gray);
+  border-radius: var(--border-radius);
   padding: 2rem;
   text-decoration: none;
-  color: inherit;
-  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  color: var(--text-charcoal);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .postCard:hover {
   transform: translateY(-5px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .postTitle {
-  font-size: 1.8rem;
+  font-size: 1.5rem;
+  font-weight: 600;
   margin-bottom: 1rem;
-  color: #444;
+  color: var(--primary-deep-ocean-blue);
 }
 
 .postExcerpt {
-  font-size: 1.1rem;
-  color: #777;
+  font-size: 1rem;
+  color: var(--text-charcoal);
   line-height: 1.6;
 }
