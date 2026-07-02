@@ -1,94 +1,150 @@
-
 /* MediaCollage.module.css */
 
 .collageSection {
-  padding: 8rem 2rem;
+  width: 100%;
+  padding: 5rem 2rem;
   background-color: var(--background-dark-charcoal);
-  overflow: hidden;
-  transition: background-color 0.3s ease;
+  color: var(--text-primary-white);
 }
 
 .sectionTitleContainer {
   max-width: 800px;
-  margin: 0 auto 4rem auto;
+  margin: 0 auto 3rem auto;
   text-align: center;
 }
 
 .sectionTitle {
-  font-family: var(--font-primary);
-  font-size: 3.5rem;
+  font-family: var(--font-secondary);
+  font-size: 3rem;
   font-weight: 700;
-  color: var(--secondary-gold);
+  color: var(--primary-gold);
   margin-bottom: 1rem;
 }
 
 .sectionSubtitle {
-  font-family: var(--font-secondary);
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: var(--text-secondary-gray);
+  font-size: 1.2rem;
+  color: var(--text-secondary-white);
 }
 
-.collageGrid {
+.galleryContainer {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(8, 5vw);
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 1.5rem;
   max-width: var(--max-width);
   margin: 0 auto;
 }
 
-.gridItem {
+.galleryItem {
   position: relative;
+  cursor: pointer;
   overflow: hidden;
   border-radius: 12px;
-  box-shadow: 0 20px 40px var(--shadow-color);
-  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  aspect-ratio: 16 / 10;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
 }
 
-.gridItem:hover {
-  transform: scale(1.03);
+.galleryItem:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.5);
 }
 
 .mediaElement {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.galleryItem:hover .mediaElement {
+  transform: scale(1.05);
+}
+
+.overlay {
   position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.galleryItem:hover .overlay {
+  opacity: 1;
+}
+
+.mediaTypeIcon {
+  font-size: 1.5rem;
+  color: white;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
 }
 
-.item1 { grid-column: 1 / span 5; grid-row: 1 / span 5; }
-.item2 { grid-column: 6 / span 4; grid-row: 2 / span 3; }
-.item3 { grid-column: 10 / span 3; grid-row: 1 / span 4; }
-.item4 { grid-column: 2 / span 4; grid-row: 6 / span 3; }
-.item5 { grid-column: 6 / span 5; grid-row: 5 / span 4; }
+.modalContent {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+}
 
-/* Responsive adjustments */
-@media (max-width: 992px) {
-  .collageGrid {
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: repeat(12, 10vw);
-  }
-  .item1 { grid-column: 1 / span 3; grid-row: 1 / span 3; }
-  .item2 { grid-column: 4 / span 3; grid-row: 1 / span 3; }
-  .item3 { grid-column: 1 / span 6; grid-row: 4 / span 3; }
-  .item4 { grid-column: 1 / span 3; grid-row: 7 / span 3; }
-  .item5 { grid-column: 4 / span 3; grid-row: 7 / span 3; }
+.modalMedia {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.closeButton, .navButton {
+  position: absolute;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  z-index: 2001;
+}
+
+.closeButton {
+  top: 20px;
+  right: 20px;
+}
+
+.prevButton {
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nextButton {
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 @media (max-width: 768px) {
   .sectionTitle {
-    font-size: 2.8rem;
+    font-size: 2.5rem;
   }
-  .collageGrid {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-  .gridItem {
-    width: 100%;
-    padding-top: 75%; /* Aspect ratio for images */
+
+  .galleryContainer {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }

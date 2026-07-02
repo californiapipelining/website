@@ -38,7 +38,7 @@ const Footer = () => {
     <footer className={styles.footer} ref={footerRef}>
       <div className={styles.footerContent}>
         <div className={`${styles.column1} animate-footer`}>
-          <h3 className={styles.logo}>SD PIPING</h3>
+          <h3 className={styles.logo}>CALIFORNIA PIPLINING</h3>
           <p className={styles.tagline}>The future of pipe repair is here. Non-invasive, cost-effective, and built to last.</p>
           <div className={styles.socials}>
             <a href="#"><FaFacebook /></a>
@@ -57,18 +57,9 @@ const Footer = () => {
             <li><Link href="/blog">Blog</Link></li>
           </ul>
         </div>
-
-        <div className={`${styles.column3} animate-footer`}>
-          <h4 className={styles.colTitle}>Newsletter</h4>
-          <p>Stay updated with our latest technologies and offers.</p>
-          <form className={styles.newsletterForm}>
-            <input type="email" placeholder="Enter your email" />
-            <button type="submit">Subscribe</button>
-          </form>
-        </div>
       </div>
       <div className={styles.footerBottom}>
-        <p className="animate-footer">&copy; {new Date().getFullYear()} SD Piping. All Rights Reserved.</p>
+        <p className="animate-footer">&copy; {new Date().getFullYear()} California Pipelining. All Rights Reserved.</p>
         <div className="animate-footer">
           <Link href="/privacy-policy">Privacy Policy</Link>
           <span className={styles.separator}>|</span>

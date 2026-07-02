@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Navbar.module.css';
+import logo from '@/public/california-pipelining-logo.png';
 
 const Navbar = () => {
   const [isHidden, setIsHidden] = useState(false);
@@ -36,7 +37,7 @@ const Navbar = () => {
         <Link href="/" className={styles.brand}>
           <div className={styles.logoWrapper}>
             <Image
-              src="/california-pipelining-logo.png"
+              src={logo}
               alt="California Pipelining Logo"
               fill
               sizes="(max-width: 768px) 180px, 220px"
@@ -45,7 +46,7 @@ const Navbar = () => {
           </div>
         </Link>
         <div className={styles.phoneNumber}>
-          <a href="tel:1234567890">(123) 456-7890</a>
+          <a href="tel:16192132397">(619) 213-2397</a>
         </div>
       </div>
     </header>

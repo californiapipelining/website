@@ -11,7 +11,7 @@ const openSans = Open_Sans({ subsets: ["latin"], variable: '--font-secondary' })
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "600", "700"], variable: '--font-primary' });
 
 export const metadata: Metadata = {
-  title: "SD Piping - Cured-In-Place Pipelining Services",
+  title: "California Pipelining - Cured-In-Place Pipelining Services",
   description: "Expert CIPP solutions for trenchless pipe repair.",
 };
 

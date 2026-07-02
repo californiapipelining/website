@@ -38,7 +38,7 @@ const CallToAction = () => {
       <div className={styles.container}>
         <h2 className={`${styles.title} animate-in`}>Ready for a Pipelining Revolution?</h2>
         <p className={`${styles.subtitle} animate-in`}>Contact us today for a free, no-obligation estimate.</p>
-        <a href="tel:1234567890" className={`${styles.ctaButton} animate-in`}>
+        <a href="tel:6192132397" className={`${styles.ctaButton} animate-in`}>
           Get a Free Estimate
         </a>
       </div>

@@ -54,6 +54,7 @@ const Hero = () => {
           src="/p-trap-replacement-old-pipe.JPG"
           alt="Old, corroded p-trap pipe before replacement"
           fill
+          sizes="100vw"
           style={{ objectFit: 'cover' }}
           quality={90}
           priority
@@ -67,7 +68,7 @@ const Hero = () => {
         <p className={styles.heroSubtitle} ref={subtitleRef}>
           Experience the pinnacle of trenchless technology. We deliver cutting-edge solutions with unmatched precision and efficiency.
         </p>
-        <a href="tel:1234567890" className={styles.ctaButton} ref={buttonRef}>
+        <a href="tel:16192132397" className={styles.ctaButton} ref={buttonRef}>
           <span>Get a Free Estimate</span>
         </a>
       </div>
