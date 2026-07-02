@@ -73,19 +73,39 @@ const Services = () => {
   const swiperRef = useRef(null);
 
   useEffect(() => {
-    // GSAP animation for the section title
+    const section = sectionRef.current;
+
+    // Animate the title
     gsap.fromTo(
-      sectionRef.current.querySelector('.section-title-container'),
+      section.querySelector('.section-title-container'),
       { autoAlpha: 0, y: 30 },
       {
         autoAlpha: 1,
         y: 0,
         duration: 1,
         scrollTrigger: {
-          trigger: sectionRef.current,
+          trigger: section,
           start: 'top 80%',
         },
       }
+    );
+
+    // Animate the service cards
+    const serviceCards = section.querySelectorAll('.swiper-slide');
+    gsap.fromTo(serviceCards, 
+        { opacity: 0, y: 50 },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: swiperRef.current,
+                start: 'top 80%', // Start animation when the top of the swiper is 80% from the top of the viewport
+                toggleActions: 'play none none none'
+            }
+        }
     );
   }, []);
 

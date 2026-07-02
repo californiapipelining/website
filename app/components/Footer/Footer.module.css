@@ -1,103 +1,121 @@
 /* Footer.module.css */
 
 .footer {
-  background-color: var(--background-dark-charcoal);
+  background-color: var(--primary-charcoal);
   color: var(--text-secondary-gray);
-  padding: 6rem 2rem 2rem;
+  padding: 8rem 2rem 2rem;
   font-family: var(--font-secondary);
   position: relative;
   overflow: hidden;
 }
 
 .footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80"><path fill="rgba(255,255,255,0.02)" d="M0 0h40v40H0zM40 40h40v40H40z"></path></svg>');
-  opacity: 0.3;
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(224, 196, 156, 0.05), transparent 20%),
+        radial-gradient(circle at 80% 70%, rgba(224, 196, 156, 0.05), transparent 20%);
+    opacity: 0.5;
+    pointer-events: none;
 }
 
 .footerContent {
   max-width: var(--max-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 3rem;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 4rem;
   position: relative;
   z-index: 1;
 }
 
 .logo {
   font-family: var(--font-primary);
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
   color: var(--secondary-gold);
   margin-bottom: 1rem;
+  letter-spacing: 1px;
 }
 
 .tagline {
-  line-height: 1.7;
+  line-height: 1.8;
   margin-bottom: 2rem;
+  max-width: 350px;
 }
 
 .socials a {
   color: var(--text-primary-white);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   margin-right: 1.5rem;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
 }
 
 .socials a:hover {
   color: var(--secondary-gold);
+  transform: translateY(-3px);
 }
 
 .colTitle {
   font-family: var(--font-primary);
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 600;
   color: var(--text-primary-white);
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .footerLinks li {
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
 }
 
 .footerLinks a {
   color: var(--text-secondary-gray);
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, letter-spacing 0.3s ease;
+  letter-spacing: 0.5px;
 }
 
 .footerLinks a:hover {
   color: var(--secondary-gold);
+  letter-spacing: 1px;
 }
 
 .newsletterForm {
   display: flex;
   margin-top: 1rem;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  border: 1px solid var(--border-light-gray);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.newsletterForm:focus-within {
+    border-color: var(--secondary-gold);
+    box-shadow: 0 0 15px -5px var(--secondary-gold);
 }
 
 .newsletterForm input {
   width: 100%;
-  padding: 0.8rem 1rem;
+  padding: 1rem 1.2rem;
   background-color: var(--background-light-charcoal);
-  border: 1px solid var(--border-light-gray);
-  border-radius: 5px 0 0 5px;
+  border: none;
   color: var(--text-primary-white);
   outline: none;
+  font-size: 1rem;
 }
 
 .newsletterForm button {
-  padding: 0.8rem 1.2rem;
+  padding: 1rem 1.5rem;
   background-color: var(--secondary-gold);
   color: var(--primary-charcoal);
   border: none;
-  border-radius: 0 5px 5px 0;
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1rem;
   transition: background-color 0.3s ease;
 }
 
@@ -107,7 +125,7 @@
 
 .footerBottom {
   max-width: var(--max-width);
-  margin: 4rem auto 0;
+  margin: 6rem auto 0;
   padding-top: 2rem;
   border-top: 1px solid var(--border-light-gray);
   display: flex;
@@ -119,7 +137,13 @@
   gap: 1rem;
 }
 
-.separator { margin: 0 0.5rem; }
+.separator { margin: 0 0.8rem; }
+
+@media (max-width: 992px) {
+  .footerContent {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 
 @media (max-width: 768px) {
   .footerContent {

@@ -3,10 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Hero.module.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
   const heroRef = useRef(null);
@@ -16,45 +13,38 @@ const Hero = () => {
   const imageRef = useRef(null);
 
   useEffect(() => {
-    const heroElement = heroRef.current;
-    const titleElement = titleRef.current;
-    const subtitleElement = subtitleRef.current;
-    const buttonElement = buttonRef.current;
-    const imageElement = imageRef.current;
+    const tl = gsap.timeline();
 
-    gsap.fromTo(
-      imageElement,
-      { scale: 1.2 },
-      {
-        scale: 1,
-        scrollTrigger: {
-          trigger: heroElement,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      }
+    // 1. Animate background image
+    tl.fromTo(
+      imageRef.current,
+      { scale: 1.1, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 1.5, ease: 'power2.out' }
     );
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: heroElement,
-        start: 'top center',
-        toggleActions: 'play none none none',
-      },
-    });
-
+    // 2. Animate text and button with a staggered slide-in
     tl.fromTo(
-      [titleElement, subtitleElement, buttonElement],
-      { opacity: 0, y: 50 },
+      [titleRef.current, subtitleRef.current, buttonRef.current],
+      { opacity: 0, y: '100%' },
       {
         opacity: 1,
-        y: 0,
-        duration: 1,
-        stagger: 0.2,
+        y: '0%',
+        duration: 1.2,
+        stagger: 0.3,
         ease: 'power3.out',
-      }
+      },
+      "-=.5" // Overlap with previous animation
     );
+    
+    // 3. Add a subtle, continuous breathing effect to the background
+    gsap.to(imageRef.current, {
+        scale: 1.05,
+        duration: 8,
+        repeat: -1, // Infinite loop
+        yoyo: true, // Go back and forth
+        ease: "sine.inOut",
+      });
+
   }, []);
 
   return (

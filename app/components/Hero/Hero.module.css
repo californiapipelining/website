@@ -39,7 +39,7 @@
 }
 
 .heroTitle {
-  font-family: var(--font-poppins);
+  font-family: var(--font-primary);
   font-size: 5rem;
   font-weight: 700;
   line-height: 1.1;
@@ -49,18 +49,18 @@
 }
 
 .heroSubtitle {
-  font-family: var(--font-open-sans);
+  font-family: var(--font-secondary);
   font-size: 1.6rem;
   margin-bottom: 3rem;
   text-shadow: 0 2px 8px var(--shadow-hover-color);
-  color: var(--text-secondary-white);
+  color: var(--text-secondary-gray);
 }
 
 .ctaButton {
   display: inline-block;
   background-color: transparent;
   color: var(--text-primary-white);
-  font-family: var(--font-poppins);
+  font-family: var(--font-primary);
   font-size: 1.3rem;
   font-weight: 600;
   padding: 1rem 3rem;

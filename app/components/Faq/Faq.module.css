@@ -7,7 +7,7 @@
 
 .sectionTitleContainer {
   max-width: 800px;
-  margin: 0 auto 4rem auto;
+  margin: 0 auto 5rem auto;
   text-align: center;
 }
 
@@ -16,23 +16,33 @@
   font-size: 3.5rem;
   font-weight: 700;
   color: var(--secondary-gold);
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .sectionSubtitle {
   font-family: var(--font-secondary);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   line-height: 1.7;
   color: var(--text-secondary-gray);
 }
 
 .faqContainer {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .faqItem {
-  border-bottom: 1px solid var(--border-light-gray);
+  background-color: var(--background-light-charcoal);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-light-gray);
+  transition: all 0.3s ease;
+}
+
+.faqItem:hover {
+    border-color: var(--secondary-gold);
 }
 
 .faqQuestion {
@@ -40,14 +50,14 @@
   background: none;
   border: none;
   text-align: left;
-  padding: 2rem 0;
+  padding: 2rem 2.5rem;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-primary);
-  font-size: 1.25rem;
-  font-weight: 500;
+  font-size: 1.3rem;
+  font-weight: 600;
   color: var(--text-primary-white);
   transition: color 0.3s ease;
 }
@@ -59,28 +69,24 @@
 .faqIcon {
   font-size: 2rem;
   font-weight: 300;
-  transition: transform 0.3s ease-in-out;
+  color: var(--secondary-gold);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .faqIcon.open {
   transform: rotate(45deg);
 }
 
-.faqAnswerWrapper {
-  overflow: hidden;
-  transition: height 0.4s ease-in-out;
-}
-
 .faqAnswer {
-  padding-bottom: 2rem;
+    padding: 0 2.5rem 2.5rem 2.5rem;
 }
 
 .faqAnswer p {
   font-family: var(--font-secondary);
-  font-size: 1rem;
+  font-size: 1.1rem;
   line-height: 1.8;
   color: var(--text-secondary-gray);
-  max-width: 750px;
+  max-width: 95%;
 }
 
 @media (max-width: 768px) {
@@ -89,5 +95,9 @@
   }
   .faqQuestion {
     font-size: 1.1rem;
+    padding: 1.5rem 2rem;
+  }
+  .faqAnswer {
+    padding: 0 2rem 2rem 2rem;
   }
 }

@@ -31,13 +31,12 @@ const faqData = [
 
 const FaqItem = ({ faq, isOpen, onClick }) => {
   const contentRef = useRef(null);
-  const [height, setHeight] = useState(0);
 
   useEffect(() => {
     if (isOpen) {
-      setHeight(contentRef.current.scrollHeight);
+      gsap.to(contentRef.current, { height: 'auto', duration: 0.5, ease: 'power3.out' });
     } else {
-      setHeight(0);
+      gsap.to(contentRef.current, { height: 0, duration: 0.5, ease: 'power3.inOut' });
     }
   }, [isOpen]);
 
@@ -47,8 +46,8 @@ const FaqItem = ({ faq, isOpen, onClick }) => {
         <span>{faq.question}</span>
         <span className={`${styles.faqIcon} ${isOpen ? styles.open : ''}`}>+</span>
       </button>
-      <div className={styles.faqAnswerWrapper} style={{ height }}>
-        <div ref={contentRef} className={styles.faqAnswer}>
+      <div ref={contentRef} style={{ height: 0, overflow: 'hidden' }}>
+        <div className={styles.faqAnswer}>
           <p>{faq.answer}</p>
         </div>
       </div>
@@ -61,17 +60,36 @@ const Faq = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    gsap.fromTo(sectionRef.current, 
+    const section = sectionRef.current;
+
+    gsap.fromTo(section.querySelector('.section-title-container'), 
       { autoAlpha: 0, y: 50 }, 
       {
         autoAlpha: 1, 
         y: 0, 
         duration: 1, 
         scrollTrigger: { 
-          trigger: sectionRef.current, 
+          trigger: section, 
           start: 'top 80%' 
         } 
       }
+    );
+
+    const faqItems = section.querySelectorAll('.faq-item');
+    gsap.fromTo(faqItems, 
+        { opacity: 0, y: 50 },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: section.querySelector('.faq-container'),
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        }
     );
   }, []);
 
@@ -81,20 +99,21 @@ const Faq = () => {
 
   return (
     <section className={styles.faqSection} ref={sectionRef}>
-      <div className={styles.sectionTitleContainer}>
+      <div className={`${styles.sectionTitleContainer} section-title-container`}>
         <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
         <p className={styles.sectionSubtitle}>
           Quick answers to common questions about our trenchless solutions. For more detailed information, please get in touch.
         </p>
       </div>
-      <div className={styles.faqContainer}>
+      <div className={`${styles.faqContainer} faq-container`}>
         {faqData.map((faq, index) => (
-          <FaqItem
-            key={index}
-            faq={faq}
-            isOpen={openIndex === index}
-            onClick={() => handleClick(index)}
-          />
+          <div className="faq-item" key={index}>
+            <FaqItem
+              faq={faq}
+              isOpen={openIndex === index}
+              onClick={() => handleClick(index)}
+            />
+          </div>
         ))}
       </div>
     </section>

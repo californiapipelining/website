@@ -3,30 +3,36 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Navbar.module.css';
-import { gsap } from 'gsap';
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const headerRef = useRef(null);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const navbarRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    // GSAP animation for the header
-    gsap.to(headerRef.current, { 
-      duration: 1, 
-      y: 0, 
-      ease: 'power3.out' 
-    });
-
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      const currentScrollY = window.scrollY;
+      const navbarHeight = navbarRef.current?.clientHeight || 80; // Fallback height
+
+      // Hide navbar if scrolling down past the navbar height
+      if (currentScrollY > lastScrollY.current && currentScrollY > navbarHeight) {
+        setIsHidden(true);
+      } else {
+        setIsHidden(false);
+      }
+      
+      lastScrollY.current = currentScrollY;
     };
+
     window.addEventListener('scroll', handleScroll);
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
-    <header ref={headerRef} className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
+    <header ref={navbarRef} className={`${styles.header} ${isHidden ? styles.hidden : ''}`}>
       <div className={styles.navContainer}>
         <Link href="/" className={styles.brand}>
           <Image

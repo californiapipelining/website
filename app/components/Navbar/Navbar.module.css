@@ -9,8 +9,12 @@
   background-color: var(--background-light-charcoal);
   padding: 1rem 2rem;
   box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-  /* GSAP animation will target this */
-  transform: translateY(-100%);
+  transition: transform 0.3s ease-in-out;
+  transform: translateY(0);
+}
+
+.hidden {
+    transform: translateY(-100%);
 }
 
 .navContainer {
@@ -29,19 +33,17 @@
   transform: scale(1.05);
 }
 
-/* Ensure the logo image is visible */
 .brand img {
-  display: block; /* Overrides any potential display issues */
-  width: 220px; /* Explicit width */
-  height: auto; /* Maintain aspect ratio */
+  display: block;
+  width: 220px;
+  height: auto;
 }
 
 .phoneNumber a {
   font-family: var(--font-primary);
   font-size: 1.2rem;
   font-weight: 600;
-  /* CORRECT, EXPLICIT TEXT COLOR */
-  color: var(--text-primary-white) !important; /* Override body color */
+  color: var(--text-primary-white);
   text-decoration: none;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--secondary-gold);
@@ -51,7 +53,7 @@
 
 .phoneNumber a:hover {
   background-color: var(--secondary-gold);
-  color: var(--primary-charcoal) !important;
+  color: var(--primary-charcoal);
 }
 
 @media (max-width: 768px) {

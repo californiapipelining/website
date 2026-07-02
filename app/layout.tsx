@@ -25,7 +25,7 @@ export default function RootLayout({
       <body className={`${openSans.variable} ${poppins.variable}`}>
         <ThemeProvider>
           <Navbar />
-          <main>{children}</main>
+          <main style={{ paddingTop: 'var(--navbar-height)' }}>{children}</main>
           <Footer />
           <ThemeToggle />
         </ThemeProvider>

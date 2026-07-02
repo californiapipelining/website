@@ -8,6 +8,9 @@
   --background-dark-charcoal: #0A0A0A;
   --background-light-charcoal: #1A1A1A;
   --border-light-gray: rgba(255, 255, 255, 0.1);
+  --overlay-background: rgba(0, 0, 0, 0.5);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --shadow-hover-color: rgba(0, 0, 0, 0.7);
 
   /* Typography */
   --font-primary: 'Poppins', sans-serif;
@@ -15,6 +18,7 @@
 
   --max-width: 1400px;
   --border-radius: 8px;
+  --navbar-height: 90px;
 }
 
 /* NEW: Light Theme Variables */
@@ -27,6 +31,9 @@
     --background-dark-charcoal: #F5F5F5;
     --background-light-charcoal: #FFFFFF;
     --border-light-gray: #E0E0E0;
+    --overlay-background: rgba(255, 255, 255, 0.5);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --shadow-hover-color: rgba(0, 0, 0, 0.2);
 }
 
 
