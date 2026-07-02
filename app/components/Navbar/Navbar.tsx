@@ -12,9 +12,8 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      const navbarHeight = navbarRef.current?.clientHeight || 80; // Fallback height
+      const navbarHeight = navbarRef.current?.clientHeight || 80;
 
-      // Hide navbar if scrolling down past the navbar height
       if (currentScrollY > lastScrollY.current && currentScrollY > navbarHeight) {
         setIsHidden(true);
       } else {
@@ -35,13 +34,15 @@ const Navbar = () => {
     <header ref={navbarRef} className={`${styles.header} ${isHidden ? styles.hidden : ''}`}>
       <div className={styles.navContainer}>
         <Link href="/" className={styles.brand}>
-          <Image
-            src="/california-pipelining-logo.png"
-            alt="California Pipelining Logo"
-            width={220}
-            height={55}
-            priority
-          />
+          <div className={styles.logoWrapper}>
+            <Image
+              src="/california-pipelining-logo.png"
+              alt="California Pipelining Logo"
+              fill
+              sizes="(max-width: 768px) 180px, 220px"
+              priority
+            />
+          </div>
         </Link>
         <div className={styles.phoneNumber}>
           <a href="tel:1234567890">(123) 456-7890</a>

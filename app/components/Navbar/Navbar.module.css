@@ -33,10 +33,10 @@
   transform: scale(1.05);
 }
 
-.brand img {
-  display: block;
+.logoWrapper {
+  position: relative;
   width: 220px;
-  height: auto;
+  aspect-ratio: 4 / 1;
 }
 
 .phoneNumber a {
@@ -61,7 +61,7 @@
     padding: 0.75rem 1.5rem;
   }
 
-  .brand img {
+  .logoWrapper {
     width: 180px;
   }
   

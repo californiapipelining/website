@@ -1,5 +1,6 @@
 import Head from 'next/head';
-import styles from '../../page.module.css';
+import styles from '../service-page.module.css';
+import { EmergencyIcon, TrenchlessIcon, CippIcon, PipeBurstingIcon } from '../../components/icons';
 
 const EmergencyPipeServicesPage = () => {
   const service = {
@@ -19,46 +20,53 @@ const EmergencyPipeServicesPage = () => {
   };
 
   return (
-    <main className={styles.main}>
+    <div className={styles.servicePageContainer}>
       <Head>
         <title>Emergency Pipe Services | California Pipelining</title>
         <meta name="description" content="24/7 emergency pipe repair services. Fast, reliable, and trenchless solutions for all your urgent pipe problems."/>
         <script type="application/ld+json">{JSON.stringify(service)}</script>
       </Head>
 
-      <section className={styles.servicesSection}>
-        <div className={styles.serviceArticle}>
-          <h1 className={styles.servicesTitle}>24/7 Emergency Pipe Services</h1>
-          <p>Plumbing emergencies can happen at any time, and when they do, you need a fast and reliable solution. California Pipelining offers 24/7 emergency pipe services to address your most urgent needs. Our team of experts is on call and ready to respond with the latest trenchless technologies to get your system back up and running as quickly as possible.</p>
+      <header className={styles.hero}>
+        <h1 className={styles.title}>24/7 Emergency Pipe Services</h1>
+        <p className={styles.subtitle}>Fast, Reliable, and Ready to Respond.</p>
+      </header>
 
-          <h2>Common Plumbing Emergencies</h2>
-          <p>We can help with a wide range of plumbing emergencies, including:</p>
-          <ul>
-            <li><strong>Burst Pipes:</strong> A burst pipe can cause significant water damage in a short amount of time. We can quickly repair or replace the damaged pipe to minimize the damage.</li>
-            <li><strong>Severe Sewer Backups:</strong> A major sewer backup can create a health hazard and make your home or business unusable. We can quickly clear the blockage and get your system flowing again.</li>
-            <li><strong>Leaking Pipes:</strong> Even a small leak can cause significant damage over time. We can locate and repair the leak to prevent further damage.</li>
-            <li><strong>No Water:</strong> If you have no water, it could be a sign of a major problem with your water line. We can diagnose the problem and restore your water service.</li>
-          </ul>
+      <div className={styles.contentWrapper}>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>When Crisis Strikes, We Strike Back</h2>
+          <p>
+            Plumbing emergencies are unpredictable and demand immediate attention. A burst pipe or a severe sewer backup can cause significant damage and health hazards in minutes. California Pipelining offers 24/7 emergency pipe services, deploying rapid, effective, and trenchless solutions when you need them most.
+          </p>
+        </section>
 
-          <h2>Our Emergency Response Process</h2>
-          <ol>
-            <li><strong>Immediate Dispatch:</strong> As soon as you call, we will dispatch a team of experts to your location.</li>
-            <li><strong>Rapid Diagnosis:</strong> We will quickly assess the situation and diagnose the problem using our advanced diagnostic tools.</li>
-            <li><strong>Trenchless Solutions:</strong> Whenever possible, we will use our trenchless technologies to repair or replace the damaged pipe without the need for excavation.</li>
-            <li><strong>Fast and Effective Repairs:</strong> Our goal is to get your system back up and running as quickly as possible, with minimal disruption to your home or business.</li>
-          </ol>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Our Emergency Protocol</h2>
+          <div className={styles.benefitsGrid}>
+            <div className={styles.benefitCard}>
+                <div className={styles.benefitIcon}><EmergencyIcon width="48" height="48" /></div>
+                <h3>Immediate Dispatch</h3>
+                <p>Our expert team is on call 24/7. We dispatch immediately to mitigate damage and assess the situation.</p>
+            </div>
+             <div className={styles.benefitCard}>
+                <div className={styles.benefitIcon}><TrenchlessIcon width="48" height="48" /></div>
+                <h3>Rapid Diagnosis</h3>
+                <p>Using advanced diagnostics, we quickly identify the source and extent of the problem.</p>
+            </div>
+             <div className={styles.benefitCard}>
+                <div className={styles.benefitIcon}><CippIcon width="48" height="48" /></div>
+                <h3>Trenchless Solutions</h3>
+                <p>Whenever possible, we use CIPP or Pipe Bursting for fast, effective repairs with minimal disruption.</p>
+            </div>
+          </div>
+        </section>
 
-          <h2>Why Choose California Pipelining for Your Emergency?</h2>
-          <ul>
-            <li><strong>24/7 Availability:</strong> We are available 24 hours a day, 7 days a week, 365 days a year.</li>
-            <li><strong>Fast Response Times:</strong> We understand that time is of the essence in a plumbing emergency.</li>
-            <li><strong>Trenchless Expertise:</strong> We are leaders in trenchless technology, which allows us to provide faster and more effective repairs.</li>
-            <li><strong>Experienced and Certified Technicians:</strong> Our technicians are highly trained and certified in the latest trenchless technologies.</li>
-          </ul>
-          <p>If you are experiencing a plumbing emergency, don&apos;t hesitate to call California Pipelining. We are here to help when you need it most.</p>
-        </div>
-      </section>
-    </main>
+        <section className={`${styles.section} ${styles.ctaSection}`}>
+            <h2>Don't Wait for Disaster to Escalate</h2>
+            <p>If you're facing a burst pipe, severe backup, or any other plumbing emergency, call us immediately. We are your first line of defense, ready to restore your system and peace of mind.</p>
+        </section>
+      </div>
+    </div>
   );
 };
 

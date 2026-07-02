@@ -1,5 +1,6 @@
 import Head from 'next/head';
-import styles from '../../page.module.css';
+import styles from '../service-page.module.css';
+import { ResidentialIcon, TrenchlessIcon, CippIcon, PipeBurstingIcon } from '../../components/icons';
 
 const ResidentialPipeliningPage = () => {
   const service = {
@@ -19,45 +20,53 @@ const ResidentialPipeliningPage = () => {
   };
 
   return (
-    <main className={styles.main}>
+    <div className={styles.servicePageContainer}>
       <Head>
         <title>Residential Pipelining | California Pipelining</title>
         <meta name="description" content="Trenchless pipelining for your home. Protect your property and avoid costly excavation with our residential CIPP and pipe bursting solutions."/>
         <script type="application/ld+json">{JSON.stringify(service)}</script>
       </Head>
 
-      <section className={styles.servicesSection}>
-        <div className={styles.serviceArticle}>
-          <h1 className={styles.servicesTitle}>Residential Pipelining: Protecting Your Home from the Inside Out</h1>
-          <p>Your home&apos;s plumbing is its circulatory system. When problems arise, they can be disruptive, messy, and expensive. California Pipelining offers trenchless residential pipelining solutions that protect your home and your wallet. Our no-dig technologies, including CIPP and pipe bursting, allow us to repair and replace your home&apos;s sewer and drain lines without tearing up your yard, driveway, or foundation.</p>
+      <header className={styles.hero}>
+        <h1 className={styles.title}>Residential Pipelining</h1>
+        <p className={styles.subtitle}>Protecting Your Home from the Inside Out.</p>
+      </header>
 
-          <h2>Common Residential Pipe Problems We Solve</h2>
-          <ul>
-            <li><strong>Sewer Backups:</strong> Frequent backups can indicate a serious problem in your main sewer line.</li>
-            <li><strong>Slow Drains:</strong> Slow drains throughout your home can be a sign of a blockage or buildup in your pipes.</li>
-            <li><strong>Foul Odors:</strong> Unpleasant odors from your drains or yard may indicate a break or leak in your sewer line.</li>
-            <li><strong>Lush Patches in Yard:</strong> Unusually green or lush patches of grass in your yard can be a sign of a sewer line leak.</li>
-            <li><strong>Foundation Issues:</strong> In severe cases, leaking sewer lines can cause foundation problems, including cracks and settling.</li>
-          </ul>
+      <div className={styles.contentWrapper}>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>The Modern Solution for Home Plumbing</h2>
+          <p>
+            Your home’s plumbing is essential for daily life. When problems arise, they can be disruptive and costly. California Pipelining offers advanced, trenchless residential pipelining that solves your pipe problems without destroying your yard, driveway, or flooring. Our no-dig technologies restore your home's sewer and drain lines efficiently and effectively.
+          </p>
+        </section>
 
-          <h2>Our Residential Pipelining Services</h2>
-          <p>We offer a range of trenchless solutions for your home:</p>
-          <ul>
-            <li><strong>CIPP (Cured-In-Place Pipelining):</strong> We can line your existing pipes with a new, durable epoxy liner, sealing cracks and preventing future root intrusion.</li>
-            <li><strong>Pipe Bursting:</strong> For severely damaged or collapsed lines, we can replace the pipe entirely without the need for a trench.</li>
-            <li><strong>Drain Cleaning:</strong> Our high-pressure hydro-jetting services can clear even the toughest blockages and restore your drains to full flow.</li>
-          </ul>
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Trenchless Services for Your Home</h2>
+          <div className={styles.benefitsGrid}>
+            <div className={styles.benefitCard}>
+                <div className={styles.benefitIcon}><CippIcon width="48" height="48" /></div>
+                <h3>CIPP Pipelining</h3>
+                <p>We line your existing pipes with a durable epoxy liner, sealing cracks and stopping root intrusion for good.</p>
+            </div>
+             <div className={styles.benefitCard}>
+                <div className={styles.benefitIcon}><PipeBurstingIcon width="48" height="48" /></div>
+                <h3>Pipe Bursting</h3>
+                <p>For collapsed or severely damaged lines, we can replace the pipe entirely without a trench.</p>
+            </div>
+             <div className={styles.benefitCard}>
+                <div className={styles.benefitIcon}><ResidentialIcon width="48" height="48" /></div>
+                <h3>Protect Your Property</h3>
+                <p>Our no-dig solutions mean no damage to your landscaping, hardscaping, or home's foundation.</p>
+            </div>
+          </div>
+        </section>
 
-          <h2>The Benefits of Trenchless for Your Home</h2>
-          <ul>
-            <li><strong>Preserve Your Property:</strong> No-dig solutions mean no damage to your landscaping, hardscaping, or home&apos;s foundation.</li>
-            <li><strong>Save Time and Money:</strong> Trenchless repairs are typically faster and more affordable than traditional methods.</li>
-            <li><strong>Long-Lasting Solutions:</strong> Our trenchless repairs are designed to last for decades, giving you peace of mind.</li>
-          </ul>
-          <p>Don&apos;t let plumbing problems disrupt your life. Contact California Pipelining today to learn more about our residential pipelining services and to schedule a consultation.</p>
-        </div>
-      </section>
-    </main>
+        <section className={`${styles.section} ${styles.ctaSection}`}>
+            <h2>Common Problems We Solve</h2>
+            <p>From frequent sewer backups and slow drains to foul odors and foundation concerns, our trenchless methods provide a long-lasting solution. Contact us today for a consultation and protect your home for decades to come.</p>
+        </section>
+      </div>
+    </div>
   );
 };
 
