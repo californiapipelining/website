@@ -1,39 +1,80 @@
-.serviceCard {
-  background: var(--background-gradient-2);
+.card {
+  /* FIXED: Using CSS variables for theme compatibility */
+  background: var(--background-light-charcoal);
   border-radius: 15px;
-  padding: 2rem;
-  text-align: center;
-  transition: all 0.3s ease-in-out;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-  text-decoration: none;
-  color: inherit;
+  padding: 2.5rem 2rem;
+  text-align: left;
+  border: 1px solid transparent;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
   display: flex;
   flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  height: 100%; 
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  /* FIXED: Using CSS variable */
+  border-color: var(--border-light-gray);
+}
+
+.iconWrapper {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  /* FIXED: Using correct CSS variable */
+  color: var(--secondary-gold);
+  /* FIXED: Using CSS variable for a subtle background */
+  background: var(--border-light-gray);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 300px;
+  transition: all 0.3s ease;
 }
 
-.serviceCard:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+.card:hover .iconWrapper {
+  /* FIXED: Using correct CSS variable */
+  background: var(--secondary-gold);
+  /* FIXED: Using CSS variable for text color on hover */
+  color: var(--background-dark-charcoal);
+  transform: scale(1.1) rotate(10deg);
 }
 
-.serviceIcon {
-  font-size: 3rem;
-  color: var(--secondary-sunset-orange);
-  margin-bottom: 1.5rem;
-}
-
-.serviceTitle {
+.cardTitle {
   font-family: var(--font-poppins);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 1rem;
+  /* FIXED: Using CSS variable */
+  color: var(--secondary-gold);
 }
 
-.serviceDescription {
-  font-family: var(--font-lora);
+.cardDescription {
+  font-family: var(--font-open-sans);
   font-size: 1rem;
   line-height: 1.6;
+  /* FIXED: Using CSS variable */
+  color: var(--text-secondary-gray);
+  flex-grow: 1;
+  transition: color 0.3s ease;
+}
+
+.learnMore {
+  font-family: var(--font-poppins);
+  font-weight: 500;
+  margin-top: 1.5rem;
+  /* FIXED: Using CSS variable */
+  color: var(--secondary-gold);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover .learnMore {
+  opacity: 1;
+  transform: translateY(0);
 }

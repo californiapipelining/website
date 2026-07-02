@@ -1,12 +1,11 @@
-"use client";
-import React, { useState, useEffect } from 'react';
+'use client';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Keyboard } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './MediaCollage.module.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const media = [
   "/VID_20260616_195121.mp4",
@@ -29,78 +28,92 @@ const media = [
   "/p-trap-replacement-old-pipe.JPG",
 ];
 
-const videos = media.filter(m => m.endsWith('.mp4'));
-const images = media.filter(m => m.endsWith('.jpg') || m.endsWith('.JPG'));
-
-// shuffle function
 const shuffle = (array: string[]) => {
     let currentIndex = array.length,  randomIndex;
-  
-    // While there remain elements to shuffle.
     while (currentIndex != 0) {
-  
-      // Pick a remaining element.
       randomIndex = Math.floor(Math.random() * currentIndex);
       currentIndex--;
-  
-      // And swap it with the current element.
       [array[currentIndex], array[randomIndex]] = [
         array[randomIndex], array[currentIndex]];
     }
-  
     return array;
-  }
+}
 
 const MediaCollage = () => {
-  const [isMobile, setIsMobile] = useState(false);
+  const sectionRef = useRef(null);
+  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [shuffledMedia, setShuffledMedia] = useState<string[]>([]);
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
     setShuffledMedia(shuffle([...media]));
-    return () => window.removeEventListener('resize', checkMobile);
+
+    const section = sectionRef.current;
+    if (section) {
+        gsap.fromTo(section, 
+          { autoAlpha: 0 }, 
+          {
+            autoAlpha: 1, 
+            duration: 1,
+            scrollTrigger: { trigger: section, start: 'top 80%' }
+          }
+        );
+    }
+
+
+    imageRefs.current.forEach((el) => {
+        if (el) {
+            gsap.fromTo(el, 
+              { y: 50, autoAlpha: 0 }, 
+              {
+                y: 0, 
+                autoAlpha: 1, 
+                duration: 1.2, 
+                ease: 'power3.out',
+                scrollTrigger: { 
+                  trigger: el, 
+                  start: 'top 90%' 
+                } 
+              }
+            );
+        }
+    });
   }, []);
 
+  const addImageRef = (el: HTMLDivElement | null) => {
+    if (el && !imageRefs.current.includes(el)) {
+      imageRefs.current.push(el);
+    }
+  };
+
+  const renderMedia = (item: string, index: number) => {
+    if (item.endsWith('.mp4')) {
+      return <video autoPlay muted loop src={item} className={styles.mediaElement} />;
+    } else {
+      return <Image 
+        src={item} 
+        alt={`Work example ${index + 1}`} 
+        fill 
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        style={{ objectFit: 'cover' }}
+        className={styles.mediaElement} />;
+    }
+  }
+
   return (
-    <section className={styles.mediaSection}>
-      <h2 className={styles.sectionTitle}>Our Work in Action</h2>
-      {isMobile ? (
-        <Swiper
-          modules={[Navigation, Pagination, Keyboard]}
-          spaceBetween={50}
-          slidesPerView={1}
-          navigation
-          pagination={{ clickable: true }}
-          keyboard={{ enabled: true }}
-        >
-          {videos.map((video, index) => (
-            <SwiperSlide key={`video-${index}`}>
-              <video autoPlay muted loop src={video} className={styles.carouselMedia} />
-            </SwiperSlide>
-          ))}
-          {images.map((image, index) => (
-            <SwiperSlide key={`image-${index}`}>
-              <Image src={image} alt={`Work example ${index + 1}`} width={500} height={500} className={styles.carouselMedia} />
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      ) : (
-        <div className={styles.collageContainer}>
-          {shuffledMedia.map((item, index) => (
-            <div key={index} className={styles.collageItem}>
-              {item.endsWith('.mp4') ? (
-                <video autoPlay muted loop src={item} className={styles.collageMedia} />
-              ) : (
-                <Image src={item} alt={`Work example ${index + 1}`} width={500} height={500} className={styles.collageMedia} />
-              )}
+    <section className={styles.collageSection} ref={sectionRef}>
+      <div className={styles.sectionTitleContainer}>
+        <h2 className={styles.sectionTitle}>Our Work in Action</h2>
+        <p className={styles.sectionSubtitle}>
+          Explore the precision and innovation behind our trenchless solutions. Each image tells a story of minimal disruption and lasting results.
+        </p>
+      </div>
+      <div className={styles.collageGrid}>
+        {shuffledMedia.map((item, index) => (
+            <div key={item} className={`${styles.gridItem} ${styles[`item${index + 1}`]}`} ref={addImageRef}>
+                {renderMedia(item, index)}
             </div>
-          ))}
-        </div>
-      )}
+        ))}
+      </div>
     </section>
   );
 };

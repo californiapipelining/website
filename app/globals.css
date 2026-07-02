@@ -1,21 +1,34 @@
 
 :root {
-  /* California Luxury Palette */
-  --primary-deep-ocean-blue: #003366;
-  --secondary-sunset-orange: #FF6700;
-  --accent-sandy-beige: #F4EAD5;
-  --text-off-white: #F5F5F5;
-  --text-charcoal: #333333;
-  --background-light-gray: #f8f9fa;
-  --border-light-gray: #dee2e6;
+  --primary-charcoal: #121212;
+  --secondary-gold: #E0C49C;
+  --accent-dark-gold: #d4b38a;
+  --text-primary-white: #FFFFFF;
+  --text-secondary-gray: #888888;
+  --background-dark-charcoal: #0A0A0A;
+  --background-light-charcoal: #1A1A1A;
+  --border-light-gray: rgba(255, 255, 255, 0.1);
 
   /* Typography */
   --font-primary: 'Poppins', sans-serif;
   --font-secondary: 'Open Sans', sans-serif;
 
-  --max-width: 1200px;
+  --max-width: 1400px;
   --border-radius: 8px;
 }
+
+/* NEW: Light Theme Variables */
+[data-theme='light'] {
+    --primary-charcoal: #FFFFFF;
+    --secondary-gold: #007BFF;
+    --accent-dark-gold: #0056b3;
+    --text-primary-white: #1F1F1F;
+    --text-secondary-gray: #555555;
+    --background-dark-charcoal: #F5F5F5;
+    --background-light-charcoal: #FFFFFF;
+    --border-light-gray: #E0E0E0;
+}
+
 
 * {
   box-sizing: border-box;
@@ -28,13 +41,17 @@ body {
   max-width: 100vw;
   overflow-x: hidden;
   font-family: var(--font-secondary);
-  background-color: var(--accent-sandy-beige);
-  color: var(--text-charcoal);
+  background-color: var(--primary-charcoal);
+  color: var(--text-secondary-gray);
+  /* NEW: Smooth transition for theme changes */
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-primary);
-  color: var(--primary-deep-ocean-blue);
+  color: var(--text-primary-white);
+    /* NEW: Smooth transition for theme changes */
+  transition: color 0.3s ease;
 }
 
 a {

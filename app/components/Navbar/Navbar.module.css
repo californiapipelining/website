@@ -1,60 +1,70 @@
-.nav {
+/* Navbar.module.css */
+
+.header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
+  z-index: 1000;
+  background-color: var(--background-light-charcoal);
   padding: 1rem 2rem;
-  background-color: transparent;
-  z-index: 9999; /* Set a very high z-index */
-  transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
-  transform: translateY(0);
-}
-
-.scrolled {
-  background-color: rgba(6, 24, 46, 0.8);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.visible {
-  transform: translateY(0);
-}
-
-.hidden {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  /* GSAP animation will target this */
   transform: translateY(-100%);
 }
 
 .navContainer {
+  max-width: var(--max-width);
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
 }
 
 .brand {
-  display: block;
-  position: relative;
-  width: 220px;
-  height: 55px;
-  text-decoration: none;
-  color: inherit;
+  transition: transform 0.3s ease;
+}
+
+.brand:hover {
+  transform: scale(1.05);
+}
+
+/* Ensure the logo image is visible */
+.brand img {
+  display: block; /* Overrides any potential display issues */
+  width: 220px; /* Explicit width */
+  height: auto; /* Maintain aspect ratio */
 }
 
 .phoneNumber a {
-  background-color: var(--secondary-sunset-orange);
-  color: var(--text-off-white);
-  padding: 0.75rem 1.5rem;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 600;
   font-family: var(--font-primary);
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(255, 99, 71, 0.4);
+  font-size: 1.2rem;
+  font-weight: 600;
+  /* CORRECT, EXPLICIT TEXT COLOR */
+  color: var(--text-primary-white) !important; /* Override body color */
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--secondary-gold);
+  border-radius: 50px;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .phoneNumber a:hover {
-  background-color: #ff7f50; /* A slightly lighter orange */
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(255, 99, 71, 0.5);
+  background-color: var(--secondary-gold);
+  color: var(--primary-charcoal) !important;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0.75rem 1.5rem;
+  }
+
+  .brand img {
+    width: 180px;
+  }
+  
+  .phoneNumber a {
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+  }
 }

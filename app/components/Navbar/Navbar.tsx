@@ -1,34 +1,32 @@
 'use client';
-
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Navbar.module.css';
+import { gsap } from 'gsap';
 
 const Navbar = () => {
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  const handleScroll = useCallback(() => {
-    if (window.scrollY > lastScrollY) {
-      // Scrolling down
-      setIsVisible(false);
-    } else {
-      // Scrolling up
-      setIsVisible(true);
-    }
-    setLastScrollY(window.scrollY);
-  }, [lastScrollY]);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
+    // GSAP animation for the header
+    gsap.to(headerRef.current, { 
+      duration: 1, 
+      y: 0, 
+      ease: 'power3.out' 
+    });
+
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
     };
-  }, [handleScroll]);
+    window.addEventListener('scroll', handleScroll);
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <nav className={`${styles.nav} ${isVisible ? styles.visible : styles.hidden}`}>
+    <header ref={headerRef} className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.navContainer}>
         <Link href="/" className={styles.brand}>
           <Image
@@ -43,7 +41,7 @@ const Navbar = () => {
           <a href="tel:1234567890">(123) 456-7890</a>
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 

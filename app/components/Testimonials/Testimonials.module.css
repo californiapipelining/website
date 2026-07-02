@@ -1,6 +1,8 @@
+
 .testimonialsSection {
   padding: 6rem 2rem;
-  background-color: var(--accent-sandy-beige);
+  background-color: var(--background-light-charcoal);
+  transition: background-color 0.3s ease;
 }
 
 .title {
@@ -8,7 +10,8 @@
   font-size: 3rem;
   font-weight: 700;
   margin-bottom: 4rem;
-  color: var(--primary-deep-ocean-blue);
+  color: var(--secondary-gold);
+  transition: color 0.3s ease;
 }
 
 .testimonialsGrid {

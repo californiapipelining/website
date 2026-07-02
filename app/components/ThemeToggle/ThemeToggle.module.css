@@ -1,0 +1,37 @@
+
+.toggleContainer {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+}
+
+.toggleButton {
+  background-color: var(--secondary-gold);
+  color: var(--primary-charcoal);
+  border: 1px solid var(--border-light-gray);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.toggleButton:hover {
+  background-color: var(--accent-dark-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.icon {
+  font-size: 24px;
+  transition: transform 0.3s ease;
+}
+
+.toggleButton:hover .icon {
+  transform: rotate(15deg);
+}

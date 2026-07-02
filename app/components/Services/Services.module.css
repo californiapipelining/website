@@ -1,27 +1,80 @@
+/* Services.module.css */
+
 .servicesSection {
-  padding: 5rem 0;
-  background: var(--background-gradient-1);
+  padding: 8rem 2rem;
+  background-color: var(--primary-charcoal);
+  text-align: center;
+  overflow: hidden;
+}
+
+.sectionTitleContainer {
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
 }
 
 .sectionTitle {
-  font-family: var(--font-poppins);
-  font-size: 2.5rem;
+  font-family: var(--font-primary);
+  font-size: 3.5rem;
   font-weight: 700;
-  text-align: center;
-  margin-bottom: 3rem;
-  color: var(--text-dark-blue);
+  color: var(--secondary-gold);
+  margin-bottom: 1rem;
 }
 
-.servicesGrid {
-  padding: 0 2rem;
+.sectionSubtitle {
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary-gray);
 }
 
-/* Swiper Customization */
-.servicesGrid :global(.swiper-pagination-bullet) {
-  background-color: var(--secondary-sunset-orange) !important;
+/* Swiper Carousel Styles */
+.carouselContainer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem; /* Add some padding for navigation arrows */
 }
 
-.servicesGrid :global(.swiper-button-next),
-.servicesGrid :global(.swiper-button-prev) {
-  color: var(--secondary-sunset-orange) !important;
+.servicesSwiper {
+  padding-bottom: 3rem; /* Space for pagination */
+}
+
+.servicesSwiper .swiper-slide {
+  height: auto;
+}
+
+/* Custom Navigation Arrows */
+.servicesSwiper .swiper-button-prev,
+.servicesSwiper .swiper-button-next {
+  color: var(--secondary-gold);
+  width: 50px;
+  height: 50px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.servicesSwiper .swiper-button-prev:hover,
+.servicesSwiper .swiper-button-next:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.servicesSwiper .swiper-button-prev:after,
+.servicesSwiper .swiper-button-next:after {
+  font-size: 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sectionTitle {
+    font-size: 2.8rem;
+  }
+
+  .carouselContainer {
+    padding: 0;
+  }
+
+  .servicesSwiper .swiper-button-prev,
+  .servicesSwiper .swiper-button-next {
+    display: none; /* Hide arrows on mobile for a cleaner look */
+  }
 }

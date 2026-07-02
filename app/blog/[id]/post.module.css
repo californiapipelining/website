@@ -1,3 +1,4 @@
+
 .postPage {
   padding: 4rem 0;
 }
@@ -10,14 +11,16 @@
 .postTitle {
   font-size: 3rem;
   margin-bottom: 2rem;
-  color: var(--primary-deep-ocean-blue);
+  color: var(--secondary-gold);
   line-height: 1.2;
+  transition: color 0.3s ease;
 }
 
 .postContent {
   font-size: 1.2rem;
-  color: var(--text-charcoal);
+  color: var(--text-primary-white);
   line-height: 1.8;
+  transition: color 0.3s ease;
 }
 
 .postContent img {
@@ -31,7 +34,7 @@
   display: inline-block;
   margin-top: 3rem;
   font-size: 1.1rem;
-  color: var(--secondary-sunset-orange);
+  color: var(--accent-dark-gold);
   text-decoration: none;
   transition: color 0.3s ease;
 }

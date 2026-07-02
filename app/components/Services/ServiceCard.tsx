@@ -2,19 +2,15 @@
 import Link from 'next/link';
 import styles from './ServiceCard.module.css';
 
-interface ServiceCardProps {
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  link: string;
-}
-
-const ServiceCard = ({ title, description, icon, link }: ServiceCardProps) => {
+const ServiceCard = ({ icon, title, description, link }) => {
   return (
-    <Link href={link} className={styles.serviceCard}>
-      <div className={styles.serviceIcon}>{icon}</div>
-      <h3 className={styles.serviceTitle}>{title}</h3>
-      <p className={styles.serviceDescription}>{description}</p>
+    <Link href={link} className={styles.card}>
+      <div className={styles.iconWrapper}>
+        {icon}
+      </div>
+      <h3 className={styles.cardTitle}>{title}</h3>
+      <p className={styles.cardDescription}>{description}</p>
+      <div className={styles.learnMore}>Learn More &rarr;</div>
     </Link>
   );
 };

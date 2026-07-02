@@ -1,10 +1,12 @@
+
 .header {
-  background-color: #fff;
+  background-color: var(--background-light-charcoal);
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--border-light-gray);
   position: sticky;
   top: 0;
   z-index: 1000;
+  transition: background-color 0.3s ease;
 }
 
 .nav {
@@ -16,7 +18,7 @@
 .logo {
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--primary-deep-ocean-blue);
+  color: var(--secondary-gold);
 }
 
 .navList {
@@ -26,7 +28,7 @@
 }
 
 .navLink {
-  color: var(--text-charcoal);
+  color: var(--text-primary-white);
   text-decoration: none;
   font-size: 1.1rem;
   font-weight: 500;
@@ -34,5 +36,5 @@
 }
 
 .navLink:hover {
-  color: var(--secondary-sunset-orange);
+  color: var(--accent-dark-gold);
 }

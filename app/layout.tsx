@@ -1,12 +1,14 @@
+
 import type { Metadata } from "next";
-import { Open_Sans, Lora, Poppins } from "next/font/google";
+import { Open_Sans, Poppins } from "next/font/google";
 import "@/app/globals.css";
 import Navbar from "@/app/components/Navbar/Navbar";
 import Footer from "@/app/components/Footer/Footer";
+import { ThemeProvider } from "@/app/context/ThemeContext";
+import ThemeToggle from "@/app/components/ThemeToggle/ThemeToggle";
 
-const openSans = Open_Sans({ subsets: ["latin"], variable: '--font-open-sans' });
-const lora = Lora({ subsets: ["latin"], variable: '--font-lora' });
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "600", "700"], variable: '--font-poppins' });
+const openSans = Open_Sans({ subsets: ["latin"], variable: '--font-secondary' });
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "600", "700"], variable: '--font-primary' });
 
 export const metadata: Metadata = {
   title: "SD Piping - Cured-In-Place Pipelining Services",
@@ -20,10 +22,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${openSans.variable} ${lora.variable} ${poppins.variable}`}>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+      <body className={`${openSans.variable} ${poppins.variable}`}>
+        <ThemeProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <ThemeToggle />
+        </ThemeProvider>
       </body>
     </html>
   );

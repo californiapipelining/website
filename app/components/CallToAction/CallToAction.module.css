@@ -1,8 +1,10 @@
+
 .callToAction {
-  background: linear-gradient(135deg, var(--primary-deep-ocean-blue), var(--secondary-sunset-orange));
-  color: var(--text-off-white);
+  background: linear-gradient(135deg, var(--background-dark-charcoal), var(--accent-dark-gold));
+  color: var(--text-primary-white);
   padding: 5rem 2rem;
   text-align: center;
+  transition: background 0.3s ease;
 }
 
 .container {
@@ -26,8 +28,8 @@
 
 .ctaButton {
   display: inline-block;
-  background-color: var(--text-off-white);
-  color: var(--primary-deep-ocean-blue);
+  background-color: var(--secondary-gold);
+  color: var(--background-dark-charcoal);
   font-family: var(--font-primary);
   font-size: 1.2rem;
   font-weight: 600;
@@ -35,12 +37,12 @@
   border-radius: 50px;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 15px var(--shadow-color);
 }
 
 .ctaButton:hover {
-  background-color: var(--secondary-sunset-orange);
-  color: var(--text-off-white);
+  background-color: var(--accent-dark-gold);
+  color: var(--text-primary-white);
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 25px var(--shadow-hover-color);
 }

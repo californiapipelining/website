@@ -4,38 +4,49 @@ import styles from './Footer.module.css';
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
 
 const Footer = () => {
-
   return (
     <footer className={styles.footer}>
-      <div className={styles.footerGrid}>
-        <div className={styles.footerColumn}>
-          <h3 className={styles.footerLogo}>California Pipelining</h3>
-          <p className={styles.footerText}>
-            Experience the future of pipe restoration with California&apos;s most trusted trenchless specialists. Unmatched quality, minimal disruption.
-          </p>
-          <div className={styles.socialIcons}>
-            <a href="#" className={styles.socialLink}><FaFacebook /></a>
-            <a href="#" className={styles.socialLink}><FaTwitter /></a>
-            <a href="#" className={styles.socialLink}><FaInstagram /></a>
-            <a href="#" className={styles.socialLink}><FaLinkedin /></a>
+      <div className={styles.footerContent}>
+        <div className={styles.column1}>
+          <h3 className={styles.logo}>SD PIPING</h3>
+          <p className={styles.tagline}>The future of pipe repair is here. Non-invasive, cost-effective, and built to last.</p>
+          <div className={styles.socials}>
+            <a href="#"><FaFacebook /></a>
+            <a href="#"><FaTwitter /></a>
+            <a href="#"><FaInstagram /></a>
+            <a href="#"><FaLinkedin /></a>
           </div>
         </div>
 
-        <div className={styles.footerColumn}>
-          <h4 className={styles.footerHeading}>Our Services</h4>
-          <ul className={styles.footerList}>
-            <li className={styles.footerItem}><Link href="/services/cipp" className={styles.footerLink}>CIPP Pipelining</Link></li>
-            <li className={styles.footerItem}><Link href="/services/pipe-bursting" className={styles.footerLink}>Pipe Bursting</Link></li>
-            <li className={styles.footerItem}><Link href="/services/robotic-cutting" className={styles.footerLink}>Robotic Cutting</Link></li>
+        <div className={styles.column2}>
+          <h4 className={styles.colTitle}>Quick Links</h4>
+          <ul className={styles.footerLinks}>
+            <li><Link href="#services">Our Services</Link></li>
+            <li><Link href="#faq">FAQs</Link></li>
+            <li><Link href="#contact">Contact Us</Link></li>
+            <li><Link href="/blog">Blog</Link></li>
           </ul>
         </div>
 
+        <div className={styles.column3}>
+          <h4 className={styles.colTitle}>Newsletter</h4>
+          <p>Stay updated with our latest technologies and offers.</p>
+          <form className={styles.newsletterForm}>
+            <input type="email" placeholder="Enter your email" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
       </div>
       <div className={styles.footerBottom}>
-        &copy; {new Date().getFullYear()} California Pipelining. All Rights Reserved.
+        <p>&copy; {new Date().getFullYear()} SD Piping. All Rights Reserved.</p>
+        <div>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <span className={styles.separator}>|</span>
+          <Link href="/terms-of-service">Terms of Service</Link>
+        </div>
       </div>
     </footer>
   );
-};
+}
 
 export default Footer;

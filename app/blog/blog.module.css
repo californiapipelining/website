@@ -1,3 +1,4 @@
+
 .blogPage {
   padding: 4rem 0;
 }
@@ -6,7 +7,7 @@
   text-align: center;
   font-size: 3rem;
   margin-bottom: 4rem;
-  color: var(--primary-deep-ocean-blue);
+  color: var(--secondary-gold);
 }
 
 .postGrid {
@@ -16,13 +17,13 @@
 }
 
 .postCard {
-  background-color: #fff;
+  background-color: var(--background-light-charcoal);
   border: 1px solid var(--border-light-gray);
   border-radius: var(--border-radius);
   padding: 2rem;
   text-decoration: none;
-  color: var(--text-charcoal);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-primary-white);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 .postCard:hover {
@@ -34,11 +35,11 @@
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 1rem;
-  color: var(--primary-deep-ocean-blue);
+  color: var(--secondary-gold);
 }
 
 .postExcerpt {
   font-size: 1rem;
-  color: var(--text-charcoal);
+  color: var(--text-secondary-gray);
   line-height: 1.6;
 }

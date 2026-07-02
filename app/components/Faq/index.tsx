@@ -1,96 +1,104 @@
 'use client';
-
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Faq.module.css';
-import Image from "next/legacy/image";
 
-const faqs = [
+gsap.registerPlugin(ScrollTrigger);
+
+const faqData = [
   {
     question: 'What is trenchless pipelining?',
-    answer: 'Trenchless pipelining is a revolutionary method for repairing and restoring pipes without the need for destructive excavation. By creating a new, durable pipe within the old one, we preserve your landscape and save you time and money compared to traditional methods.',
+    answer: 'Trenchless pipelining, also known as Cured-In-Place Pipelining (CIPP), is a method of repairing pipes without the need for extensive excavation. A resin-saturated liner is inserted into the damaged pipe and cured to form a new, seamless pipe within the old one.',
   },
   {
     question: 'How long does the pipelining process take?',
-    answer: 'Most residential pipelining projects are completed within a single day, ensuring minimal disruption to your home and daily life. Commercial projects may vary, but our focus is always on efficiency and quality.',
+    answer: 'Most residential pipelining projects are completed within a single day, minimizing disruption to your home and routine. Commercial projects may vary depending on the scope and complexity.',
   },
   {
-    question: 'Is trenchless pipelining safe for my property?',
-    answer: 'Absolutely. It is a non-invasive process that eliminates the risks associated with digging, such as damage to your foundation, driveway, or pristine landscaping. Your property remains immaculate and undisturbed.',
+    question: 'Is trenchless pipelining a permanent solution?',
+    answer: 'Yes, CIPP is a long-term solution. The materials we use are incredibly durable and have a life expectancy of over 50 years, ensuring your pipes remain in excellent condition for decades to come.',
   },
   {
-    question: 'How durable is a lined pipe?',
-    answer: 'A CIPP-lined pipe is engineered for longevity, with a life expectancy of over 50 years. The seamless, jointless, and corrosion-resistant nature of the new pipe ensures a permanent, worry-free solution.',
+    question: 'Can you repair any type of pipe?',
+    answer: 'Our trenchless methods are versatile and can be used to repair a wide variety of pipe materials, including clay, cast iron, PVC, and concrete. We can address issues like cracks, leaks, root intrusion, and corrosion.',
   },
   {
-    question: 'What types of pipes can be repaired?',
-    answer: 'Our advanced trenchless technology is incredibly versatile and can be used to repair a wide variety of pipe materials, including clay, cast iron, PVC, and concrete, across various diameters for both residential and commercial properties.',
+    question: 'What are the main advantages of trenchless technology?',
+    answer: 'The primary benefits are minimal disruption to your property, significant cost savings compared to traditional excavation, a much faster repair timeline, and a durable, long-lasting result. It preserves your landscaping, driveway, and other structures.',
   },
 ];
 
-const FaqItem = ({ faq, index, activeIndex, onToggle }) => {
-  const isActive = index === activeIndex;
+const FaqItem = ({ faq, isOpen, onClick }) => {
+  const contentRef = useRef(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    if (isOpen) {
+      setHeight(contentRef.current.scrollHeight);
+    } else {
+      setHeight(0);
+    }
+  }, [isOpen]);
 
   return (
-    <div className={`${styles.faqItem} ${isActive ? styles.active : ''}`}>
-      <div className={styles.questionHeader} onClick={() => onToggle(index)}>
-        <h3 className={styles.question}>{faq.question}</h3>
-        <span className={styles.icon}>+</span>
-      </div>
-      <div
-        className={styles.answer}
-        style={{ maxHeight: isActive ? '200px' : '0' }}
-      >
-        <p>{faq.answer}</p>
+    <div className={styles.faqItem}>
+      <button className={styles.faqQuestion} onClick={onClick}>
+        <span>{faq.question}</span>
+        <span className={`${styles.faqIcon} ${isOpen ? styles.open : ''}`}>+</span>
+      </button>
+      <div className={styles.faqAnswerWrapper} style={{ height }}>
+        <div ref={contentRef} className={styles.faqAnswer}>
+          <p>{faq.answer}</p>
+        </div>
       </div>
     </div>
   );
 };
 
-export default function Faq() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+const Faq = () => {
+  const [openIndex, setOpenIndex] = useState(null);
+  const sectionRef = useRef(null);
 
-  const handleToggle = (index: number) => {
-    setActiveIndex(activeIndex === index ? null : index);
-  };
+  useEffect(() => {
+    gsap.fromTo(sectionRef.current, 
+      { autoAlpha: 0, y: 50 }, 
+      {
+        autoAlpha: 1, 
+        y: 0, 
+        duration: 1, 
+        scrollTrigger: { 
+          trigger: sectionRef.current, 
+          start: 'top 80%' 
+        } 
+      }
+    );
+  }, []);
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
+  const handleClick = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
   };
 
   return (
-    <section className={styles.faqSection}>
-        <Image
-        src="/california-pipelining-logo.png"
-        alt="Luxury background"
-        layout="fill"
-        objectFit="cover"
-        className={styles.backgroundImage}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <h2 className={styles.sectionTitle}>Your Questions Answered</h2>
+    <section className={styles.faqSection} ref={sectionRef}>
+      <div className={styles.sectionTitleContainer}>
+        <h2 className={styles.sectionTitle}>Frequently Asked Questions</h2>
+        <p className={styles.sectionSubtitle}>
+          Quick answers to common questions about our trenchless solutions. For more detailed information, please get in touch.
+        </p>
+      </div>
       <div className={styles.faqContainer}>
-        {faqs.map((faq, index) => (
+        {faqData.map((faq, index) => (
           <FaqItem
             key={index}
             faq={faq}
-            index={index}
-            activeIndex={activeIndex}
-            onToggle={handleToggle}
+            isOpen={openIndex === index}
+            onClick={() => handleClick(index)}
           />
         ))}
       </div>
     </section>
   );
-}
+};
+
+export default Faq;
