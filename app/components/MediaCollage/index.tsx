@@ -1,8 +1,12 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './MediaCollage.module.css';
 import { FaPlay, FaImage, FaTimes, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const media = [
   "/VID_20260616_195121.mp4",
@@ -28,11 +32,62 @@ const MediaCollage = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (modalOpen && videoRef.current) {
-      videoRef.current.play().catch(error => {
-        console.error("Video autoplay failed:", error);
+    const ctx = gsap.context(() => {
+      // Animate the section title and subtitle
+      gsap.from([`.${styles.sectionTitle}`, `.${styles.sectionSubtitle}`], {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        },
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        stagger: 0.2,
+        ease: 'power3.out'
+      });
+
+      // Animate the gallery items
+      gsap.from(`.${styles.galleryItem}`, {
+        scrollTrigger: {
+          trigger: `.${styles.galleryContainer}`,
+          start: "top 80%",
+          toggleActions: "play none none none"
+        },
+        opacity: 0,
+        y: 50,
+        scale: 0.95,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out'
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    if (modalOpen) {
+      gsap.fromTo(modalRef.current, 
+        { opacity: 0, scale: 0.9 }, 
+        { opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out' }
+      );
+      if (videoRef.current) {
+        videoRef.current.play().catch(error => {
+          console.error("Video autoplay failed:", error);
+        });
+      }
+    } else {
+      // Optional: Animate out
+      gsap.to(modalRef.current, { 
+        opacity: 0, 
+        scale: 0.9, 
+        duration: 0.3, 
+        ease: 'power3.in' 
       });
     }
   }, [modalOpen, currentMediaIndex]);
@@ -45,7 +100,7 @@ const MediaCollage = () => {
   const closeModal = () => {
     setModalOpen(false);
   };
-
+  
   const goToPrevious = (e: React.MouseEvent) => {
     e.stopPropagation();
     setCurrentMediaIndex((prevIndex) => (prevIndex > 0 ? prevIndex - 1 : media.length - 1));
@@ -58,7 +113,7 @@ const MediaCollage = () => {
 
   return (
     <>
-      <section className={styles.collageSection}>
+      <section className={styles.collageSection} ref={sectionRef}>
         <div className={styles.sectionTitleContainer}>
           <h2 className={styles.sectionTitle}>Our Work in Action</h2>
           <p className={styles.sectionSubtitle}>
@@ -68,22 +123,23 @@ const MediaCollage = () => {
         <div className={styles.galleryContainer}>
           {media.map((item, index) => (
             <div key={item} className={styles.galleryItem} onClick={() => openModal(index)}>
-              {item.endsWith('.mp4') ? (
-                <video muted loop playsInline src={item} className={styles.mediaElement} />
-              ) : (
-                <Image 
-                  src={item} 
-                  alt={`Work example ${index + 1}`} 
-                  fill 
-                  sizes="(max-width: 768px) 100vw, 350px"
-                  style={{ objectFit: 'cover' }}
-                  className={styles.mediaElement} 
-                />
-              )}
-              <div className={styles.overlay}>
-                <span className={styles.mediaTypeIcon}>
-                  {item.endsWith('.mp4') ? <FaPlay /> : <FaImage />}
-                </span>
+              <div className={styles.itemWrapper}>
+                {item.endsWith('.mp4') ? (
+                  <video muted loop playsInline src={item} className={styles.mediaElement} />
+                ) : (
+                  <Image 
+                    src={item} 
+                    alt={`Work example ${index + 1}`} 
+                    fill 
+                    sizes="(max-width: 768px) 100vw, 350px"
+                    className={styles.mediaElement} 
+                  />
+                )}
+                <div className={styles.overlay}>
+                  <span className={styles.mediaTypeIcon}>
+                    {item.endsWith('.mp4') ? <FaPlay /> : <FaImage />}
+                  </span>
+                </div>
               </div>
             </div>
           ))}
@@ -91,7 +147,7 @@ const MediaCollage = () => {
       </section>
 
       {modalOpen && (
-        <div className={styles.modal} onClick={closeModal}>
+        <div className={styles.modal} onClick={closeModal} ref={modalRef}>
           <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
             {media[currentMediaIndex].endsWith('.mp4') ? (
               <video 
@@ -108,7 +164,7 @@ const MediaCollage = () => {
               <Image 
                 src={media[currentMediaIndex]} 
                 alt="Enlarged media" 
-                layout="fill" 
+                fill 
                 objectFit="contain" 
                 className={styles.modalMedia} 
                 sizes="90vw"

@@ -84,6 +84,11 @@
     color: var(--secondary-gold);
 }
 
+.iconSize svg {
+    width: 48px;
+    height: 48px;
+}
+
 .benefitCard h3 {
     font-size: 1.25rem;
     margin-bottom: 0.5rem;

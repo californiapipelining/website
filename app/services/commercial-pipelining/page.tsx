@@ -1,6 +1,8 @@
 import Head from 'next/head';
 import styles from '../service-page.module.css';
-import { CommercialIcon, CippIcon, PipeBurstingIcon, TrenchlessIcon } from '../../components/icons';
+import { CommercialIcon } from '../../components/icons/CommercialIcon';
+import { CippIcon } from '../../components/icons/CippIcon';
+import { PipeBurstingIcon } from '../../components/icons/PipeBurstingIcon';
 
 const CommercialPipeliningPage = () => {
   const service = {
@@ -34,9 +36,32 @@ const CommercialPipeliningPage = () => {
 
       <div className={styles.contentWrapper}>
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Minimize Downtime, Maximize Efficiency</h2>
+          <h2 className={styles.sectionTitle}>High-Stakes Infrastructure: A Business Owner's Reality</h2>
           <p>
-            Plumbing problems can bring a business to a standstill. Lost revenue, operational disruptions, and unexpected costs can severely impact your bottom line. California Pipelining delivers commercial pipelining services designed for minimal downtime and maximum longevity. Our trenchless technologies repair and replace critical pipelines without the need for destructive, large-scale excavation.
+            As a business owner myself, I know that when a pipe fails, you aren't just looking at a plumbing bill—you're looking at a threat to your operations. In the commercial world, a sewer backup or a failed mainline isn't just an inconvenience; it's a liability, a safety hazard, and a direct hit to your revenue. Whether you're running a restaurant, managing a retail center, or overseeing a hospital, your infrastructure needs to work 24/7. That's where we come in.
+          </p>
+          <p style={{ marginTop: '1rem' }}>
+            California Pipelining specializes in the sophisticated "no-dig" solutions that allow your business to keep moving while we fix the problem underground. We don't just repair pipes; we manage risk and protect your commercial assets.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>The Business Continuity Advantage</h2>
+          <p>
+            The biggest fear for any Facility Manager or Owner is the "Closed for Construction" sign. Traditional excavation means jackhammers in your lobby, trenches in your parking lot, and days—if not weeks—of downtime. 
+          </p>
+          <p style={{ marginTop: '1rem' }}>
+            In my experience, the true value of trenchless technology lies in business continuity. We often perform our CIPP lining or pipe bursting overnight or during off-peak hours. Your customers and employees never even know we were there. By the time you open your doors in the morning, your critical lines are restored to a better-than-new condition with a 50-year design life.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Scale, Complexity, and Compliance</h2>
+          <p>
+            Commercial infrastructure is inherently more complex than residential systems. We deal with everything from large-diameter mainlines (12" and up) to complex vertical stacks in high-rise office buildings. Our robotic equipment and specialized resins are designed to handle high-flow environments and harsh chemical discharges that would destroy standard pipes.
+          </p>
+          <p style={{ marginTop: '1rem' }}>
+            Furthermore, we help you stay ahead of the curve with regulatory compliance. Modern environmental and health codes are becoming stricter. Trenchless pipelining allows you to rehabilitate failing systems and stay compliant without the massive carbon footprint and site disruption of a traditional construction project.
           </p>
         </section>
 
@@ -44,26 +69,31 @@ const CommercialPipeliningPage = () => {
           <h2 className={styles.sectionTitle}>Our Commercial Solutions</h2>
           <div className={styles.benefitsGrid}>
             <div className={styles.benefitCard}>
-                <div className={styles.benefitIcon}><CippIcon width="48" height="48" /></div>
+                <div className={`${styles.benefitIcon} ${styles.iconSize}`}><CippIcon /></div>
                 <h3>CIPP Lining</h3>
-                <p>We line existing pipes with a structural epoxy liner, sealing cracks and preventing future issues without major disruption.</p>
+                <p>Perfect for structural repairs in hard-to-reach areas, creating a seamless "pipe-within-a-pipe" that resists corrosion.</p>
             </div>
              <div className={styles.benefitCard}>
-                <div className={styles.benefitIcon}><PipeBurstingIcon width="48" height="48" /></div>
+                <div className={`${styles.benefitIcon} ${styles.iconSize}`}><PipeBurstingIcon /></div>
                 <h3>Pipe Bursting</h3>
-                <p>For severely damaged or undersized lines, we replace pipes trenchlessly, often increasing flow capacity.</p>
+                <p>When you need to increase capacity or replace severely collapsed lines without digging up your foundation.</p>
             </div>
              <div className={styles.benefitCard}>
-                <div className={styles.benefitIcon}><CommercialIcon width="48" height="48" /></div>
-                <h3>Business-Focused</h3>
-                <p>Our solutions are designed to keep your business running smoothly with minimal interruption.</p>
+                <div className={`${styles.benefitIcon} ${styles.iconSize}`}><CommercialIcon /></div>
+                <h3>Infrastructure Life-Cycle</h3>
+                <p>We help Facility Managers extend the life of their buildings for decades, avoiding the massive cost of total replacement.</p>
             </div>
           </div>
         </section>
 
         <section className={`${styles.section} ${styles.ctaSection}`}>
-            <h2>Industries We Serve</h2>
-            <p>We provide expert pipelining for restaurants, hotels, hospitals, retail centers, office buildings, and more. Protect your investment and avoid unnecessary downtime. Contact us today for a commercial consultation.</p>
+            <h2>Eliminate the Hidden Costs</h2>
+            <p>
+              When you factor in lost foot traffic, negative online reviews from "construction mess," and employee downtime, traditional repair is often the most expensive option. Pipelining is the smart investment. We provide expert services for hotels, hospitals, shopping centers, and office complexes across California. 
+            </p>
+            <p style={{ marginTop: '1rem' }}>
+              Protect your investment and your bottom line. Contact us today for a commercial-grade consultation.
+            </p>
         </section>
       </div>
     </div>
