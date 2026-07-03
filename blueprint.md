@@ -54,36 +54,51 @@ This project is a Next.js website for a pipelining company. The website will be 
 - JSON-LD will be used for structured data.
 - The code will be optimized for performance and crawlability.
 
-## Current Plan
 
-### Phase 1: Project Setup & Essential Components (Completed)
-- [X] Install dependencies: `gsap`, `@supabase/supabase-js`
-- [X] Create `blueprint.md` to document the project.
-- [X] Create a `Nav` component with the logo and a clickable phone number.
-- [X] Modify the root `layout.tsx` to include the `Nav` component.
+### Phase 1: Service Page Content Expansion (In Progress)
 
-### Phase 2: Homepage & Service Pages (Completed)
-- [X] Add a banner image to the homepage.
-- [X] Create a section to display the list of services.
-- [X] Add a section explaining the nationwide service area.
-- [X] Create an FAQ section with JSON-LD for SEO.
-- [X] Create individual pages for each service.
+- **Objective:** Expand the content of each service page to approximately 3000 words.
+- **Tone:** Conversational but professional, reflecting the voice of an experienced business owner who understands technical nuances and industry challenges.
+- **Content Outlines:**
 
-### Phase 3: Blog Integration & Linting (Completed)
-- [X] Create a Supabase component to fetch and display blog posts.
-- [X] Add a new page to display the blog posts.
-- [X] Create individual blog post pages.
-- [X] Fix all linting errors.
+    1.  **CIPP Pipelining:**
+        - Deep dive into the chemistry of resins (epoxy, vinyl ester, polyester).
+        - Detailed explanation of curing methods: Steam vs. Hot Water vs. UV curing.
+        - The physics of the "pipe-within-a-pipe" and how it handles structural loads.
+        - Long-term durability analysis and 50+ year life expectancy.
+    
+    2.  **Pipe Bursting:**
+        - Detailed mechanics of the bursting head and pulling equipment.
+        - Comprehensive guide on upsizing: Replacing 4" lines with 6" or larger.
+        - Comparative analysis: When and why to choose Bursting over CIPP (e.g., collapsed lines, capacity issues).
+        - Soil conditions and their impact on the bursting process.
 
-### Phase 4: Styling & SEO
-- [ ] Create a `globals.css` file to define the website's overall style.
-- [ ] Style each component to be visually appealing and responsive.
-- [ ] Ensure all code adheres to Google's SEO best practices.
+    3.  **Hydro Jetting:**
+        - The science of high-pressure water (4000+ PSI) and GPM (Gallons Per Minute).
+        - Detailed cleaning process for different pipe materials (Cast iron, PVC, Clay).
+        - Preventative maintenance schedules for commercial vs. residential.
+        - Overview of industrial-grade equipment: Trailer jets, nozzle types (warrior, penetrator, etc.).
 
-### Phase 5: Hero Component Update
-- [X] Removed the overlay from the hero image.
-- [X] Removed the animation from the hero image.
+    4.  **Robotic Cutting:**
+        - Precision engineering and remote-controlled navigation.
+        - The critical role of lateral reinstatement after CIPP lining.
+        - Clearing extreme blockages: Protruding taps, heavy scale, and solid obstructions.
+        - The importance of high-resolution camera integration for surgical accuracy.
 
-### Phase 6: Deployment
-- [ ] Build the project for production.
-- [ ] Deploy the website to Vercel.
+    5.  **Residential Pipelining (Homeowner Specific):**
+        - Focus on property preservation: Saving gardens, driveways, and historical structures.
+        - ROI analysis for homeowners: Comparison of traditional dig-and-replace vs. trenchless.
+        - Addressing "The Sewer Anxiety": Education on the signs of failure and peace of mind.
+        - Navigating insurance and home value appreciation.
+
+    6.  **Commercial Pipelining (Business Specific):**
+        - Focus on minimizing downtime: Working during off-hours or maintaining flow.
+        - Handling large-scale infrastructure: Vertical stacks, roof drains, and main lines.
+        - Compliance, safety regulations, and documentation for facility managers.
+        - Long-term asset management and capital expenditure planning.
+
+    7.  **Emergency Pipe Services:**
+        - The "Battle Plan": Rapid response protocols and immediate mobilization.
+        - Risk mitigation: Preventing water damage, environmental hazards, and health risks.
+        - Communication during crisis: Keeping the client informed every step of the way.
+        - Post-emergency assessment and permanent solution implementation.
